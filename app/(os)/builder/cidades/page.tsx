@@ -13,7 +13,8 @@ export default async function Cidades({ searchParams }: { searchParams: Promise<
   const a = await requirePerm("builder.dashboard.read");
   const sp = await searchParams;
   const d = await rpc<{ rows: City[]; goal: number; slots: number; states: State[] }>(a.db, "cities", { f: { uf: sp.uf || null, site_id: SITE_ID } });
-  const states = d.states.filter((s) => s.leads > 0 || s.whatsapp_url);
+  // Todos os estados do Brasil ficam na lista, com ou sem grupo, para dar para trocar, tirar e pôr o link de novo.
+  const states = d.states.filter((s) => !s.uf.startsWith("US-")).sort((x, y) => x.name.localeCompare(y.name, "pt-BR"));
 
   return (
     <div className="p-4 md:p-6">
@@ -43,8 +44,8 @@ export default async function Cidades({ searchParams }: { searchParams: Promise<
           </div>
           {!d.rows.length && <Empty title="Nenhuma cidade com cadastro." />}
         </Panel>
-        <Panel eyebrow="Comunidades" title="Grupos de WhatsApp por estado">
-          <p className="mb-3 text-fg-3">A LP mostra o link do grupo do estado na página de obrigado. Sem link, o bloco fica oculto.</p>
+        <Panel eyebrow="Comunidades" title={`Grupos de WhatsApp por estado · ${states.filter((s) => s.whatsapp_url).length} de ${states.length}`}>
+          <p className="mb-3 text-fg-3">A LP mostra o grupo do estado no pop-up depois do cadastro, na página de obrigado e na página da cidade. Para trocar, cole o link novo e salve: vale na hora para quem entrar depois. Sem link, a pessoa vê “O grupo do seu estado abre em breve”.</p>
           <WhatsappLinks states={states} canEdit={a.perms.has("builder.sites.edit")} />
         </Panel>
       </div>
