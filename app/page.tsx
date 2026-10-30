@@ -1,4 +1,7 @@
 import { redirect } from "next/navigation";
-export default function Home() {
-  redirect("/builder");
+import { requireSession, homePath } from "@/lib/auth";
+
+export default async function Home() {
+  const a = await requireSession();
+  redirect(homePath(a.perms));
 }

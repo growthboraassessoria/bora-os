@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { dateTime, ago } from "@/lib/format";
 import { PageHead, Panel, Chip, Empty, th, td } from "@/components/ui";
@@ -55,7 +56,9 @@ export default async function Conexoes() {
             <code className="mono block break-all rounded-sm bg-bg px-2 py-1.5 text-[12px]">{site}/api/mcp</code>
             <p className="mb-2 mt-3 text-fg-2">No Claude Code:</p>
             <code className="mono block break-all rounded-sm bg-bg px-2 py-1.5 text-[11.5px] text-fg-2">claude mcp add --transport http bora-os {site}/api/mcp --header &quot;Authorization: Bearer bos_…&quot;</code>
-            <p className="mt-3 text-fg-3">A chave aparece uma vez só, na criação. Guarde num cofre de senhas. Perdeu? Revogue e crie outra.</p>
+            <p className="mt-3 text-fg-2">A mesma chave serve na API REST de cadastros:</p>
+            <code className="mono mb-2 mt-1 block break-all rounded-sm bg-bg px-2 py-1.5 text-[12px]">{site}/api/v1/cadastros</code>
+            <p className="text-fg-3">Documentação em <Link className="underline" href="/builder/cadastros/api">Cadastros → API</Link>. A chave aparece uma vez só. Guarde num cofre. Perdeu? Revogue e crie outra.</p>
           </Panel>
         </div>
       </div>

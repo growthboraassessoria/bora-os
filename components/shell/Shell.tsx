@@ -4,7 +4,7 @@
 // Celular: como um app de iOS — barra de título no topo, abas embaixo e a folha "Mais" com o resto.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Blocks, Cable, ShieldCheck, UserRound, LogOut, Sun, Moon, LayoutDashboard, Users, Share2, Radio, Ellipsis, ChevronRight, X, PanelLeft, PanelLeftClose } from "lucide-react";
+import { Blocks, Cable, ShieldCheck, UserRound, LogOut, Sun, Moon, LayoutDashboard, Users, Share2, Radio, Ellipsis, ChevronRight, X, PanelLeft, PanelLeftClose, ScanLine } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MODULES, type NavModule } from "./nav";
 import { Shield, Logo } from "../Logo";
@@ -12,7 +12,7 @@ import { cx } from "../ui";
 import { CommandK } from "./CommandK";
 import { toggleTheme } from "./actions";
 
-const ICON = { builder: Blocks, mcp: Cable, admin: ShieldCheck, conta: UserRound };
+const ICON = { builder: Blocks, mcp: Cable, admin: ShieldCheck, conta: UserRound, operador: ScanLine };
 
 const TABS = [
   { href: "/builder", label: "Painel", icon: LayoutDashboard, perm: "builder.dashboard.read", exact: true },
@@ -55,7 +55,10 @@ export function Shell({ perms, name, roles, theme, navCollapsed = false, signOut
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  const visible = (m: NavModule) => m.items.some((i) => !i.perm || has.has(i.perm));
+  const visible = (m: NavModule) => {
+    if (m.id === "operador") return has.has("operador.checkin") || has.has("builder.leads.read");
+    return m.items.some((i) => !i.perm || has.has(i.perm));
+  };
   const current = mod.items.find((i) => (i.exact ? path === i.href : path.startsWith(i.href)));
   const crumbs = ["BORA OS", mod.label, current?.label].filter(Boolean);
   const tabs = TABS.filter((t) => has.has(t.perm));

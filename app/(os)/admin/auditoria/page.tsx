@@ -9,6 +9,7 @@ const PAGE = 100;
 
 const ACTION: Record<string, string> = {
   insert: "criou", update: "alterou", delete: "apagou", "pii.revealed": "revelou contato", "leads.exported": "exportou cadastros",
+  "operador.checkin": "validou entrada",
   "auth.login": "entrou", "auth.password_ok": "senha conferida", "auth.mfa_enrolled": "ativou autenticador", "auth.mfa_reset": "zerou autenticador",
   "auth.password_reset": "gerou senha provisória", "sessions.ended": "encerrou sessões",
 };

@@ -92,9 +92,13 @@ export async function resetPassword(userId: string): Promise<ActionResult<{ pass
     const password = tempPassword();
     const { error } = await admin.auth.admin.updateUserById(userId, { password });
     if (error) throw error;
-    await admin.schema("os").rpc("admin_flag_password", { p_actor: a.member.user_id, p_user_id: userId });
-    await admin.schema("os").rpc("admin_log", { p_actor: a.member.user_id, p_action: "auth.password_reset", p_entity_id: userId, p_meta: {} });
-    await a.db.schema("os").rpc("end_sessions", { p_user_id: userId }).then(() => null, () => null);
+    const { error: revokeError } = await admin.schema("os").rpc("admin_complete_password_reset", {
+      p_actor: a.member.user_id,
+      p_user_id: userId,
+    });
+    // A senha pode ter mudado, mas a operação nunca é apresentada como concluída
+    // enquanto todas as sessões anteriores não forem revogadas no banco.
+    if (revokeError) throw revokeError;
     revalidatePath("/admin/membros");
     return { ok: true, data: { password } };
   } catch (e) {

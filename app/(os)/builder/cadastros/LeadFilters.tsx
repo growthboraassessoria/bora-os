@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, useTransition } from "react";
-import { Download, Plus, Search } from "lucide-react";
+import { Download, KeyRound, Plus, Search } from "lucide-react";
 import { useSetParam, UFS } from "@/components/builder/Filters";
 import { Button, LinkButton, inputCls, cx } from "@/components/ui";
 import { useStepUp } from "@/components/useStepUp";
@@ -68,6 +68,7 @@ export function LeadFilters({ sp, allowed, canPii, canCreate, canExport, total }
         ))}
         <div className="col-span-2 flex gap-2 md:ml-auto [&>*]:flex-1 md:[&>*]:flex-none">
           {canExport && <Button onClick={doExport} disabled={busy || total === 0}><Download size={14} />{busy ? "Exportando…" : "Exportar"}</Button>}
+          <LinkButton href="/builder/cadastros/api"><KeyRound size={14} />API</LinkButton>
           {canCreate && <LinkButton href="/builder/cadastros/novo" variant="primary"><Plus size={14} />Novo cadastro</LinkButton>}
         </div>
       </div>

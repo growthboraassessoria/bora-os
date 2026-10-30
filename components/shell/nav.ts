@@ -1,9 +1,16 @@
 import type { Perm } from "@/lib/perms";
 
 export type NavItem = { href: string; label: string; perm?: Perm; exact?: boolean };
-export type NavModule = { id: string; label: string; href: string; icon: "builder" | "mcp" | "admin" | "conta"; items: NavItem[] };
+export type NavModule = { id: string; label: string; href: string; icon: "builder" | "mcp" | "admin" | "conta" | "operador"; items: NavItem[] };
 
 export const MODULES: NavModule[] = [
+  {
+    id: "operador",
+    label: "Operador",
+    href: "/operador",
+    icon: "operador",
+    items: [{ href: "/operador", label: "Validar entrada", exact: true }],
+  },
   {
     id: "builder",
     label: "Builder",
@@ -12,6 +19,7 @@ export const MODULES: NavModule[] = [
     items: [
       { href: "/builder", label: "Painel", perm: "builder.dashboard.read", exact: true },
       { href: "/builder/cadastros", label: "Cadastros", perm: "builder.leads.read" },
+      { href: "/builder/checkins", label: "Check-ins", perm: "builder.leads.read" },
       { href: "/builder/indicacoes", label: "Indicações", perm: "builder.referrals.read" },
       { href: "/builder/origem", label: "Origem", perm: "builder.analytics.read" },
       { href: "/builder/cidades", label: "Cidades", perm: "builder.dashboard.read" },

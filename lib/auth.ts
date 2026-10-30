@@ -58,6 +58,19 @@ export const getAuth = cache(async (): Promise<AuthState> => {
   };
 });
 
+/** Destino depois do login: Builder, Operador ou a conta. */
+export function homePath(perms: Iterable<string>) {
+  const s = perms instanceof Set ? perms : new Set(perms);
+  if (s.has("builder.dashboard.read") || s.has("builder.leads.read")) return "/builder";
+  if (s.has("operador.checkin")) return "/operador";
+  return "/conta";
+}
+
+export function canOperate(perms: Iterable<string>) {
+  const s = perms instanceof Set ? perms : new Set(perms);
+  return s.has("operador.checkin") || s.has("builder.leads.read");
+}
+
 /** Para páginas: manda cada um para a etapa certa do login. */
 export async function requireSession() {
   const a = await getAuth();

@@ -30,6 +30,7 @@ O BORA OS é o dono das migrations do banco (inclusive as da LP, `0001` a `0003`
 | `0006_mcp` | Conexões, ferramentas, chamadas e o gateway (`mcp.describe`, `mcp.call`) com o papel `mcp_gateway`. |
 | `0007`–`0016` | Ajustes: permissões da chave de serviço, busca volátil, `search_path` da função da LP, autoria com `on delete set null`, slug da LP, lista sempre mascarada, funções de admin, área do membro no OS, contexto numa chamada, grupos de WhatsApp e meta por cidade. |
 | `0017_origem_analise` | Origem: canais, série, jornada primeiro→último, qualidade por fonte e comparação com o período anterior. A tela já funciona sem essa migration; com ela, visitantes e páginas de entrada saem da função. |
+| `0020_api_cadastros` | API REST `/api/v1/cadastros`: pacote completo do cadastro, `mcp.rest` e as ferramentas `exportar_cadastros` e `ver_cadastro_completo`. |
 
 ```bash
 supabase link --project-ref <ref>
@@ -62,9 +63,20 @@ Papéis: `owner`, `admin`, `growth`, `comercial`, `leitura` (e os personalizados
 node --env-file=.env.local scripts/e2e-db.mjs
 ```
 
+## API de cadastros
+
+REST para o time de marketing e de tecnologia ligar CRM, mídia ou n8n na base. Documentação para enviar ao time: [`docs/api-cadastros.md`](docs/api-cadastros.md). No sistema: **Builder › Cadastros › API** (`/builder/cadastros/api`).
+
+```
+GET https://os.boraassessoria.com/api/v1/cadastros
+Authorization: Bearer bos_…
+```
+
+A chave é a mesma do MCP, com as permissões **Exportar cadastros** e **Ver dados pessoais**. OpenAPI em `/api/v1/openapi`. Pede a migration `0020_api_cadastros.sql`. O gateway executa `mcp.rest`; cada chamada entra em `mcp.calls`.
+
 ## MCP
 
-`POST /api/mcp` com `Authorization: Bearer bos_…`. A chave nasce na tela **MCP › Conexões** (mostrada uma vez, guardada como hash). O gateway não usa chave de serviço: entra no Postgres como `mcp_gateway`, que só executa `mcp.describe` e `mcp.call`. Cada chamada confere chave, validade, IP, permissões (as da chave ∩ as do criador hoje), escopo e limite de 60/min, e fica em `mcp.calls`.
+`POST /api/mcp` com `Authorization: Bearer bos_…`. A chave nasce na tela **MCP › Conexões** (mostrada uma vez, guardada como hash). O gateway não usa chave de serviço: entra no Postgres como `mcp_gateway`, que só executa `mcp.describe`, `mcp.call` e `mcp.rest`. Cada chamada confere chave, validade, IP, permissões (as da chave ∩ as do criador hoje), escopo e limite de 60/min, e fica em `mcp.calls`.
 
 ```bash
 claude mcp add --transport http bora-os https://os.boraassessoria.com/api/mcp --header "Authorization: Bearer bos_…"

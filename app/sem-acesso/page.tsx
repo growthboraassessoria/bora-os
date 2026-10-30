@@ -11,7 +11,7 @@ export default function SemAcesso() {
         <p className="eyebrow mt-6">Sem permissão</p>
         <h1 className="mt-1 text-[18px] font-semibold">Essa área não está liberada para o seu papel.</h1>
         <p className="mt-2 text-fg-2">Se precisar dela, peça a um admin do BORA OS.</p>
-        <LinkButton href="/builder" className="mt-6">Voltar</LinkButton>
+        <LinkButton href="/" className="mt-6">Voltar</LinkButton>
       </div>
     </main>
   );

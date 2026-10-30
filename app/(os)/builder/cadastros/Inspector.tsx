@@ -1,18 +1,19 @@
 "use client";
 // Ficha do cadastro no painel da direita: dados, contato (revelar), origem, indicação, respostas, notas, etiquetas, eventos e histórico.
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, Pencil, X, Trash2 } from "lucide-react";
+import { Eye, Maximize2, Minimize2, Pencil, X, Trash2, UserX } from "lucide-react";
 import type { LeadDetail } from "@/lib/builder";
 import { QUESTION_LABEL, EVENT_LABEL } from "@/lib/eventLabels";
 import { boraId, date, dateTime, phone, cpf, cep } from "@/lib/format";
+import { visitPlace } from "@/lib/units";
 import { Button, Chip, KV, Field, inputCls, cx } from "@/components/ui";
-import { useStepUp } from "@/components/useStepUp";
 import { Avatar } from "@/components/Avatar";
-import { revealLead, updateLead, addNote, setTags, anonymizeLead } from "./actions";
+import { useStepUp } from "@/components/useStepUp";
+import { revealLead, updateLead, addNote, setTags, anonymizeLead, deleteLead } from "./actions";
 
-type Perms = { edit: boolean; anonymize: boolean; pii: boolean };
+type Perms = { edit: boolean; anonymize: boolean; delete: boolean; pii: boolean };
 const TABS = ["Ficha", "Indicação", "Respostas", "Eventos", "Histórico"] as const;
 
 export function Inspector({ lead, perms, closeHref }: { lead: LeadDetail; perms: Perms; closeHref: string }) {
@@ -21,10 +22,13 @@ export function Inspector({ lead, perms, closeHref }: { lead: LeadDetail; perms:
   const [editing, setEditing] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [busy, start] = useTransition();
+  const [ask, setAsk] = useState<null | "anon" | "delete">(null);
+  const [expanded, setExpanded] = useState(false);
   const router = useRouter();
   const stepUp = useStepUp();
   const L = { ...lead, ...(pii ?? {}) };
   const anon = !!lead.anonymized_at;
+  const visits = lead.events.filter((e) => e.name === "unit_checkin");
 
   const reveal = () => start(async () => {
     const r = await revealLead(lead.id);
@@ -32,8 +36,24 @@ export function Inspector({ lead, perms, closeHref }: { lead: LeadDetail; perms:
     setPii(r.data!);
   });
 
+  useEffect(() => {
+    setExpanded(window.localStorage.getItem("bos_lead_inspector_expanded") === "1");
+  }, []);
+
+  const toggleExpanded = () => setExpanded((current) => {
+    const next = !current;
+    window.localStorage.setItem("bos_lead_inspector_expanded", next ? "1" : "0");
+    return next;
+  });
+
   return (
-    <aside className="flex h-full w-full flex-col border-l border-line bg-surface xl:w-[400px]" aria-label="Ficha do cadastro">
+    <aside
+      className={cx(
+        "flex h-full w-full flex-col border-l border-line bg-surface transition-[width] duration-200",
+        expanded ? "xl:w-[min(760px,60vw)] 2xl:w-[min(880px,58vw)]" : "xl:w-[400px]",
+      )}
+      aria-label="Ficha do cadastro"
+    >
       <header className="border-b border-line px-4 pb-3 pt-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-center gap-3">
@@ -46,13 +66,26 @@ export function Inspector({ lead, perms, closeHref }: { lead: LeadDetail; perms:
             <p className="text-fg-3">{lead.city} · {lead.state} · desde {date(lead.created_at)}</p>
           </div>
           </div>
-          <Link href={closeHref} scroll={false} className="press -m-2 grid h-10 w-10 shrink-0 place-items-center rounded-full text-fg-3 hover:text-fg max-md:bg-surface-3" aria-label="Fechar"><X size={18} /></Link>
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={toggleExpanded}
+              className="press hidden h-10 w-10 place-items-center rounded-full text-fg-3 hover:bg-surface-2 hover:text-fg xl:grid"
+              aria-label={expanded ? "Recolher ficha" : "Expandir ficha"}
+              title={expanded ? "Recolher ficha" : "Expandir ficha"}
+              aria-pressed={expanded}
+            >
+              {expanded ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+            </button>
+            <Link href={closeHref} scroll={false} className="press grid h-10 w-10 place-items-center rounded-full text-fg-3 hover:bg-surface-2 hover:text-fg max-md:bg-surface-3" aria-label="Fechar"><X size={18} /></Link>
+          </div>
         </div>
         <div className="mt-2 flex flex-wrap gap-1">
           {anon && <Chip tone="danger">anonimizado</Chip>}
           {lead.founder && <Chip tone="signal">Fundador #{lead.founder.founder_number}</Chip>}
           {lead.referred_by && <Chip>indicado</Chip>}
           {lead.network.signups > 0 && <Chip>{lead.network.signups} indicações</Chip>}
+          {visits.length > 0 && <Chip>{visits.length} {visits.length === 1 ? "check-in" : "check-ins"}</Chip>}
           <Chip tone="outline">{lead.source}</Chip>
           {(lead.tags ?? []).map((t) => <Chip key={t} tone="outline">{t}</Chip>)}
         </div>
@@ -101,6 +134,19 @@ export function Inspector({ lead, perms, closeHref }: { lead: LeadDetail; perms:
               </section>
             )}
             <section>
+              <p className="eyebrow mb-1">Entradas nas Unidades BORA</p>
+              {visits.length ? (
+                <ol>
+                  {visits.map((e, i) => (
+                    <li key={`${e.at}-${i}`} className="flex justify-between gap-3 border-b border-line py-1.5 last:border-0">
+                      <span className="min-w-0 truncate">{visitPlace(e.props)}{e.props?.via === "gps" ? " · localização" : e.props?.via === "unit" ? " · lista" : ""}</span>
+                      <span className="mono shrink-0 text-[11px] text-fg-3">{dateTime(e.at)}</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : <p className="text-fg-3">Ainda não entrou em nenhuma Unidade BORA.</p>}
+            </section>
+            <section>
               <p className="eyebrow mb-1">Origem</p>
               <KV k="Fonte · meio" v={`${lead.utm.source ?? "(direto)"} · ${lead.utm.medium ?? "—"}`} />
               <KV k="Campanha" v={lead.utm.campaign ?? "—"} />
@@ -110,20 +156,49 @@ export function Inspector({ lead, perms, closeHref }: { lead: LeadDetail; perms:
             {perms.edit && !anon && <TagsBox lead={lead} />}
             {perms.edit && !anon && <NotesBox lead={lead} />}
             {!perms.edit && lead.notes.length > 0 && <NotesList notes={lead.notes} />}
-            <div className="flex flex-wrap gap-2 border-t border-line pt-3">
-              {perms.edit && !anon && <Button onClick={() => setEditing(true)}><Pencil size={13} />Editar</Button>}
-              {perms.anonymize && !anon && (
-                <Button variant="danger" disabled={busy} onClick={() => {
-                  if (!confirm(`Anonimizar ${boraId(lead.bora_number)}? Nome, contato, CPF e nascimento serão apagados. Não tem volta.`)) return;
-                  start(async () => {
-                    const r = await anonymizeLead(lead.id);
-                    if (stepUp(r)) return;
-                    if (!r.ok) return setErr(r.error);
-                    router.refresh();
-                  });
-                }}><Trash2 size={13} />Anonimizar (LGPD)</Button>
-              )}
-            </div>
+            {ask === "anon" ? (
+              <ConfirmAsk
+                title={`Anonimizar ${boraId(lead.bora_number)}?`}
+                text="Nome, contato, CPF e nascimento são apagados. Não tem volta."
+                ok="Sim, anonimizar"
+                err={err}
+                busy={busy}
+                onCancel={() => { setAsk(null); setErr(null); }}
+                onOk={() => start(async () => {
+                  const r = await anonymizeLead(lead.id);
+                  if (!r.ok) return setErr(r.error);
+                  setAsk(null);
+                  router.refresh();
+                })}
+              />
+            ) : ask === "delete" ? (
+              <ConfirmAsk
+                title={`Excluir ${boraId(lead.bora_number)} da base?`}
+                text="A ficha, o contato e as respostas saem. Quem essa pessoa indicou continua. Não tem volta."
+                ok="Sim, excluir"
+                err={err}
+                busy={busy}
+                onCancel={() => { setAsk(null); setErr(null); }}
+                onOk={() => start(async () => {
+                  const r = await deleteLead(lead.id);
+                  if (stepUp(r)) return;
+                  if (!r.ok) return setErr(r.error);
+                  setAsk(null);
+                  router.push(closeHref);
+                  router.refresh();
+                })}
+              />
+            ) : (
+              <div className="flex flex-wrap gap-2 border-t border-line pt-3">
+                {perms.edit && !anon && <Button onClick={() => setEditing(true)}><Pencil size={13} />Editar</Button>}
+                {perms.anonymize && !anon && (
+                  <Button variant="danger" disabled={busy} onClick={() => { setAsk("anon"); setErr(null); }}><Trash2 size={13} />Anonimizar (LGPD)</Button>
+                )}
+                {perms.delete && (
+                  <Button variant="danger" disabled={busy} onClick={() => { setAsk("delete"); setErr(null); }}><UserX size={13} />Excluir da base</Button>
+                )}
+              </div>
+            )}
           </div>
         )}
 
@@ -170,7 +245,7 @@ export function Inspector({ lead, perms, closeHref }: { lead: LeadDetail; perms:
             {lead.events.map((e, i) => (
               <li key={i} className="flex gap-3 border-b border-line py-1.5">
                 <span className="mono w-[118px] shrink-0 text-[11px] text-fg-3">{dateTime(e.at)}</span>
-                <span className="min-w-0 truncate">{EVENT_LABEL[e.name] ?? e.name}</span>
+                <span className="min-w-0 truncate">{EVENT_LABEL[e.name] ?? e.name}{e.name === "unit_checkin" ? ` · ${visitPlace(e.props)}` : ""}</span>
               </li>
             ))}
             {!lead.events.length && <p className="text-fg-3">Sem eventos ligados a este cadastro.</p>}
@@ -290,5 +365,19 @@ function EditForm({ lead, canPii, onDone, onCancel }: { lead: LeadDetail; canPii
       </div>
       <p className="text-[11.5px] text-fg-3">Cidade e UF vêm do cadastro original. Toda alteração entra no histórico.</p>
     </form>
+  );
+}
+
+function ConfirmAsk({ title, text, ok, err, busy, onOk, onCancel }: { title: string; text: string; ok: string; err: string | null; busy: boolean; onOk: () => void; onCancel: () => void }) {
+  return (
+    <div className="mt-3 space-y-2 rounded-sm border border-danger/40 bg-danger-soft px-3 py-3">
+      <p className="text-[13px] font-medium text-fg">{title}</p>
+      <p className="text-[12.5px] text-fg-2">{text}</p>
+      {err && <p className="text-[12.5px] text-danger">{err}</p>}
+      <div className="flex gap-2">
+        <Button type="button" variant="danger" disabled={busy} onClick={onOk}>{busy ? "Apagando…" : ok}</Button>
+        <Button type="button" variant="ghost" onClick={onCancel}>Cancelar</Button>
+      </div>
+    </div>
   );
 }

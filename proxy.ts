@@ -3,7 +3,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-const PUBLIC = ["/login", "/api/mcp", "/api/health"];
+const PUBLIC = ["/login", "/api/mcp", "/api/health", "/api/v1"];
 
 function csp(nonce: string) {
   const dev = process.env.NODE_ENV !== "production";
@@ -13,8 +13,11 @@ function csp(nonce: string) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
+    "media-src 'self' blob:",
     "font-src 'self' data:",
-    `connect-src 'self' ${supabase} https://brasilapi.com.br https://viacep.com.br${dev ? " ws:" : ""}`,
+    `connect-src 'self' ${supabase} https://brasilapi.com.br https://viacep.com.br https://maps.googleapis.com https://maps.gstatic.com https://*.googleapis.com https://*.gstatic.com https://*.google.com${dev ? " ws:" : ""}`,
+    "worker-src 'self' blob:",
+    "frame-src https://maps.googleapis.com",
     "frame-ancestors 'none'",
     "form-action 'self'",
     "base-uri 'self'",

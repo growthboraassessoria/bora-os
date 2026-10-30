@@ -123,10 +123,19 @@ await ow.schema("builder").rpc("update_lead", { p_id: someId, p: { first_name: "
 console.log("Criação e duplicidade");
 r = await ow.schema("builder").rpc("create_lead", { p: { first_name: "Teste", last_name: "E2E", email: "e2e@teste.bora.invalid", phone: "62999990000", cep: "74000000", state: "GO", city_slug: "go-goiania" } });
 ok(!r.error && r.data.created, "cria cadastro pelo OS");
+const createdId = r.data.id;
 const dup = await ow.schema("builder").rpc("create_lead", { p: { first_name: "Outro", last_name: "Nome", email: "E2E@teste.bora.invalid", phone: "62988887777", cep: "74000000", state: "GO", city_slug: "go-goiania" } });
 ok(!dup.error && dup.data.created === false, "duplicado por e-mail não entra");
 r = await co.schema("builder").rpc("create_lead", { p: { first_name: "Fora", last_name: "Escopo", email: "fora@teste.bora.invalid", phone: "81999990000", cep: "50000000", state: "PE", city_slug: "pe-recife" } });
 ok(!!r.error, "comercial GO não cria cadastro em PE");
+
+console.log("Exclusão da base");
+r = await le.schema("builder").rpc("delete_lead", { p_id: createdId });
+ok(!!r.error, "leitura não exclui cadastro");
+r = await ow.schema("builder").rpc("delete_lead", { p_id: createdId });
+ok(!r.error, "proprietário exclui cadastro");
+r = await ow.schema("builder").rpc("get_lead", { p_id: createdId, p_reveal: false });
+ok(!r.error && r.data === null, "cadastro excluído some da ficha");
 
 console.log("Papéis");
 r = await ow.schema("os").from("member_roles").delete().eq("user_id", owner.id);
@@ -160,6 +169,14 @@ try {
   ok(c2?.error === "ferramenta_nao_liberada", "ferramenta fora da permissão é negada");
   const [{ call: c3 }] = await sql`select mcp.call(${"errado"}, 'buscar_cadastros', ${sql.json({})}, ${"127.0.0.1"}) as call`;
   ok(c3?.error === "chave_invalida", "chave errada é negada");
+  const [{ call: c4 }] = await sql`select mcp.call(${hash}, 'exportar_cadastros', ${sql.json({ limite: 1 })}, ${"127.0.0.1"}) as call`;
+  ok(c4?.error === "ferramenta_nao_liberada", "exportar cadastros exige permissão de exportar");
+  let restDenied = null;
+  try {
+    const [row] = await sql`select mcp.rest(${hash}, 'GET', '/cadastros', ${sql.json({ limite: 1 })}, ${"127.0.0.1"}) as rest`;
+    restDenied = row?.rest;
+  } catch { restDenied = null; }
+  ok(restDenied?.status === 403, "REST lista recusada sem exportar");
   let direct;
   try { await sql`select count(*) from public.leads`; direct = true; } catch { direct = false; }
   ok(direct === false, "papel do gateway não lê tabelas");

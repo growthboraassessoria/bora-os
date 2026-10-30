@@ -1,4 +1,4 @@
-// Gateway MCP → Postgres com o papel mcp_gateway, que só executa mcp.describe e mcp.call.
+// Gateway MCP/REST → Postgres com o papel mcp_gateway, que só executa mcp.describe, mcp.call e mcp.rest.
 // Nenhuma chave de serviço aqui: o banco confere chave, validade, IP, permissões, escopo e limite, e registra cada chamada.
 import "server-only";
 import postgres from "postgres";
@@ -24,4 +24,13 @@ export async function describe(hash: string, ip: string | null): Promise<Describ
 export async function call(hash: string, tool: string, args: Record<string, unknown>, ip: string | null): Promise<Record<string, unknown>> {
   const [row] = await db()`select mcp.call(${hash}, ${tool}, ${db().json(args as never)}, ${ip}) as r`;
   return (row?.r as Record<string, unknown>) ?? { error: "sem_resposta" };
+}
+
+export type RestResult = { status: number; body: unknown };
+
+export async function rest(hash: string, method: string, path: string, query: Record<string, unknown>, ip: string | null): Promise<RestResult> {
+  const [row] = await db()`select mcp.rest(${hash}, ${method}, ${path}, ${db().json(query as never)}, ${ip}) as r`;
+  const r = row?.r as RestResult | null;
+  if (!r || typeof r.status !== "number") return { status: 500, body: { ok: false, error: { code: "sem_resposta", message: "Sem resposta do gateway." } } };
+  return r;
 }

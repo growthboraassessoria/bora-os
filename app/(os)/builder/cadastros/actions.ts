@@ -1,10 +1,27 @@
 "use server";
-// Ações da tela de Cadastros. O banco confere permissão e escopo; aqui entram a confirmação extra (step-up) e a validação.
+// Ações da tela de Cadastros. O banco confere permissão e escopo; excluir usa RPC transacional e confirmação recente do autenticador.
 import { revalidatePath } from "next/cache";
 import { actionAuth, assertStepUp } from "@/lib/auth";
 import { rpc, type LeadDetail } from "@/lib/builder";
 import { fail, type ActionResult } from "@/lib/errors";
 import { resolveCep } from "@/lib/cep";
+import { removeAvatar } from "@/lib/avatar";
+
+const BULK_LIMIT = 50;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function selectedIds(ids: string[]) {
+  if (!Array.isArray(ids) || ids.length < 1 || ids.length > BULK_LIMIT) throw new Error("invalido: selecao");
+  const unique = [...new Set(ids)];
+  if (unique.some((id) => !UUID.test(id))) throw new Error("invalido: selecao");
+  return unique;
+}
+
+function normalizedTags(tags: string[], required = false) {
+  const clean = [...new Set(tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean))];
+  if ((required && !clean.length) || clean.length > 20 || clean.some((tag) => tag.length > 40)) throw new Error("invalido: etiquetas");
+  return clean;
+}
 
 export async function revealLead(id: string): Promise<ActionResult<Pick<LeadDetail, "email" | "phone" | "phone2" | "cpf" | "birth_date">>> {
   try {
@@ -47,7 +64,7 @@ export async function addNote(id: string, body: string): Promise<ActionResult> {
 export async function setTags(id: string, tags: string[]): Promise<ActionResult> {
   try {
     const a = await actionAuth("builder.leads.edit");
-    await rpc(a.db, "set_tags", { p_lead: id, p_tags: tags.map((t) => t.trim()).filter(Boolean).slice(0, 20) });
+    await rpc(a.db, "set_tags", { p_lead: id, p_tags: normalizedTags(tags) });
     revalidatePath("/builder/cadastros");
     return { ok: true };
   } catch (e) {
@@ -55,16 +72,104 @@ export async function setTags(id: string, tags: string[]): Promise<ActionResult>
   }
 }
 
+type BulkResult = { updated: number; failed: number };
+
+export async function bulkEditTags(ids: string[], tags: string[], mode: "add" | "remove"): Promise<ActionResult<BulkResult>> {
+  try {
+    const a = await actionAuth("builder.leads.edit");
+    const selected = selectedIds(ids);
+    const wanted = normalizedTags(tags, true);
+    if (mode !== "add" && mode !== "remove") throw new Error("invalido: etiquetas");
+    let updated = 0;
+    let failed = 0;
+
+    for (const id of selected) {
+      try {
+        const lead = await rpc<LeadDetail | null>(a.db, "get_lead", { p_id: id, p_reveal: false });
+        if (!lead) throw new Error("nao_encontrado");
+        const current = normalizedTags(lead.tags ?? []);
+        const next = mode === "add"
+          ? [...new Set([...current, ...wanted])]
+          : current.filter((tag) => !wanted.includes(tag));
+        if (next.length > 20) throw new Error("invalido: etiquetas");
+        await rpc(a.db, "set_tags", { p_lead: id, p_tags: next });
+        updated += 1;
+      } catch (e) {
+        failed += 1;
+        const mapped = fail(e);
+        console.error("[bulkEditTags]", id, mapped.ok ? "Falha não mapeada." : mapped.error);
+      }
+    }
+
+    revalidatePath("/builder/cadastros");
+    return { ok: true, data: { updated, failed } };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
 export async function anonymizeLead(id: string): Promise<ActionResult> {
   try {
-    await actionAuth("builder.leads.anonymize");
-    const a = await assertStepUp();
+    const a = await actionAuth("builder.leads.anonymize");
+    const lead = await rpc<LeadDetail | null>(a.db, "get_lead", { p_id: id, p_reveal: false });
+    if (!lead) throw new Error("nao_encontrado");
+    await removeAvatar(id, lead.photo_url);
     await rpc(a.db, "anonymize_lead", { p_id: id });
     revalidatePath("/builder/cadastros");
     return { ok: true };
   } catch (e) {
     return fail(e);
   }
+}
+
+export async function deleteLead(id: string): Promise<ActionResult> {
+  try {
+    const session = await actionAuth("builder.leads.delete");
+    await assertStepUp();
+    const [safeId] = selectedIds([id]);
+    await deleteLeadInScope(session, safeId);
+    revalidatePath("/builder/cadastros");
+    return { ok: true };
+  } catch (e) {
+    console.error("[deleteLead]", e);
+    return fail(e);
+  }
+}
+
+export async function bulkDeleteLeads(ids: string[]): Promise<ActionResult<{ deleted: number; failed: number }>> {
+  try {
+    const session = await actionAuth("builder.leads.delete");
+    await assertStepUp();
+    const selected = selectedIds(ids);
+    let deleted = 0;
+    let failed = 0;
+
+    for (const id of selected) {
+      try {
+        await deleteLeadInScope(session, id);
+        deleted += 1;
+      } catch (e) {
+        failed += 1;
+        const mapped = fail(e);
+        console.error("[bulkDeleteLeads]", id, mapped.ok ? "Falha não mapeada." : mapped.error);
+      }
+    }
+
+    revalidatePath("/builder/cadastros");
+    return { ok: true, data: { deleted, failed } };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+type Session = Awaited<ReturnType<typeof actionAuth>>;
+
+async function deleteLeadInScope(session: Session, id: string) {
+  // A leitura e a RPC usam a própria sessão: permissão, MFA e escopo são conferidos no banco.
+  const lead = await rpc<LeadDetail | null>(session.db, "get_lead", { p_id: id, p_reveal: false });
+  if (!lead) throw new Error("nao_encontrado");
+  await removeAvatar(id, lead.photo_url);
+  await rpc(session.db, "delete_lead", { p_id: id });
 }
 
 const CSV_COLS: [string, (r: Record<string, unknown>) => unknown][] = [

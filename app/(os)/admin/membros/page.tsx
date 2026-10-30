@@ -3,7 +3,7 @@ import { requirePerm } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/admin";
 import { ago, dateTime } from "@/lib/format";
 import { PageHead, Panel, Chip, th, td, cx } from "@/components/ui";
-import { NewMember, MemberPanel, type MemberView } from "./forms";
+import { NewMember, NewOperator, MemberPanel, type MemberView } from "./forms";
 
 export const metadata = { title: "Membros" };
 
@@ -53,7 +53,10 @@ export default async function Membros({ searchParams }: { searchParams: Promise<
               </table>
             </div>
           </Panel>
-          <NewMember roles={(roles ?? []).filter((r) => r.slug !== "owner" || a.perms.has("admin.security.manage"))} />
+          <div className="space-y-4">
+            <NewOperator />
+            <NewMember roles={(roles ?? []).filter((r) => r.slug !== "owner" || a.perms.has("admin.security.manage"))} />
+          </div>
         </div>
       </div>
       {sel && (

@@ -1,6 +1,7 @@
 // Mensagens dos erros do banco e do Auth, em português e sem detalhe técnico.
 const MAP: [RegExp, string][] = [
   [/sem_permissao: builder\.leads\.pii/, "Você não tem permissão para ver ou buscar dados pessoais."],
+  [/sem_permissao: builder\.leads\.delete/, "Você não tem permissão para excluir cadastros."],
   [/sem_permissao: escopo/, "Esse cadastro está fora do seu escopo."],
   [/sem_permissao: acima_do_criador/, "Uma conexão não pode ter permissões que você não tem."],
   [/sem_permissao|42501|permission denied/i, "Você não tem permissão para isso."],
@@ -16,12 +17,15 @@ const MAP: [RegExp, string][] = [
   [/invalido: cpf/, "CPF com 11 dígitos."],
   [/invalido: nome/, "Nome e sobrenome são obrigatórios."],
   [/invalido: cidade/, "Não achamos a cidade desse CEP."],
+  [/invalido: selecao/, "Selecione de 1 a 50 cadastros desta página."],
+  [/invalido: etiquetas/, "Use de 1 a 20 etiquetas, com até 40 caracteres cada."],
   [/invalido: codigo_indicador/, "Código de indicação não encontrado."],
   [/invalido: validade/, "Validade entre 1 e 90 dias."],
   [/invalido: permissao_administrativa/, "Conexões MCP não recebem permissões de Admin nem de MCP."],
   [/cadastro_anonimizado/, "Cadastro anonimizado não pode ser editado."],
   [/nao_encontrado/, "Não encontrado."],
   [/duplicate key|23505/, "Já existe um registro com esses dados."],
+  [/foreign key|23503/i, "Não deu para apagar: ainda tem dado ligado a esse cadastro."],
   [/Invalid login credentials/i, "E-mail ou senha não conferem."],
   [/Invalid TOTP code|invalid.*code/i, "Código inválido. Confira o horário do celular e tente o próximo."],
   [/rate limit|too many/i, "Muitas tentativas. Espere alguns minutos."],

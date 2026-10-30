@@ -1,7 +1,7 @@
 {
   "name": "BORA OS",
   "short_name": "BORA OS",
-  "start_url": "/builder",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

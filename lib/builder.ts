@@ -9,6 +9,34 @@ export async function rpc<T = unknown>(db: Db, fn: string, args: Record<string, 
 }
 
 export const SITE_ID = "vamos-em-frente";
+export const LP_ORIGIN = "https://cpn.boraassessoria.com";
+export const LP_HOST = "cpn.boraassessoria.com";
+
+function isRetiredLpHost(value: string) {
+  return /vercel\.app/i.test(value) || /lp-bora-campanha-nacional/i.test(value);
+}
+
+/** Troca o domínio aposentado da Vercel por cpn.boraassessoria.com, preservando o caminho. */
+export function rewriteLpUrl(stored: string | null | undefined, fallbackPath = "") {
+  const raw = (stored ?? "").trim();
+  const fallback = fallbackPath ? `${LP_ORIGIN}${fallbackPath}` : LP_ORIGIN;
+  if (!raw) return fallback;
+  if (!isRetiredLpHost(raw)) return raw.replace(/\/$/, "") || fallback;
+  try {
+    const u = new URL(raw.includes("://") ? raw : `https://${raw}`);
+    const path = u.pathname === "/" ? fallbackPath : u.pathname;
+    return `${LP_ORIGIN}${path}`;
+  } catch {
+    return fallback;
+  }
+}
+
+/** Endereço público da LP. O domínio antigo da Vercel não vale mais. */
+export function lpPublicUrl(stored: string | null | undefined, route = "") {
+  const base = rewriteLpUrl(stored).replace(/\/$/, "");
+  if (!route || route === "/" || route.includes("[")) return base;
+  return `${base}${route.startsWith("/") ? route : `/${route}`}`;
+}
 
 export type LeadRow = {
   id: string; bora_number: number; first_name: string; last_name: string; email: string; phone: string; cpf: string | null; birth_date: string | null;

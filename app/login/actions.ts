@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
+import { homePath } from "@/lib/auth";
 import { message } from "@/lib/errors";
 
 export type FormState = { error?: string; ok?: boolean };
@@ -26,7 +27,10 @@ async function afterSecondFactor(db: Awaited<ReturnType<typeof createClient>>, n
   const { data: u } = await db.auth.getUser();
   const { data: m } = await db.schema("os").from("members").select("must_change_password").eq("user_id", u.user?.id ?? "").maybeSingle();
   if (m?.must_change_password) redirect("/login/nova-senha");
-  redirect(next && next.startsWith("/") && !next.startsWith("//") ? next : "/builder");
+  if (next && next.startsWith("/") && !next.startsWith("//")) redirect(next);
+  const { data: ctx } = await db.schema("os").rpc("my_context");
+  const perms = Array.isArray((ctx as { perms?: string[] } | null)?.perms) ? (ctx as { perms: string[] }).perms : [];
+  redirect(homePath(perms));
 }
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
@@ -102,7 +106,9 @@ export async function newPassword(_: FormState, form: FormData): Promise<FormSta
   if (error) return { error: message(error) };
   const { error: e2 } = await adminClient().schema("os").rpc("admin_password_changed", { p_user_id: u.user.id });
   if (e2) return { error: message(e2) };
-  redirect("/builder");
+  const { data: ctx } = await db.schema("os").rpc("my_context");
+  const perms = Array.isArray((ctx as { perms?: string[] } | null)?.perms) ? (ctx as { perms: string[] }).perms : [];
+  redirect(homePath(perms));
 }
 
 export async function signOut() {

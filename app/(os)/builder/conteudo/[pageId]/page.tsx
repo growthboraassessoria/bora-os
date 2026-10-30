@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { requirePerm } from "@/lib/auth";
+import { lpPublicUrl } from "@/lib/builder";
 import { SEO_DEFAULTS, contentFieldsFor } from "@/lib/contentSchema";
 import { Editor, type Version } from "./Editor";
 
@@ -14,7 +15,7 @@ export default async function EditPage({ params }: { params: Promise<{ pageId: s
   const site = page.sites as unknown as { name: string; production_url: string };
   return (
     <Editor
-      page={{ id: page.id, route: page.route, name: page.name, url: site.production_url + (page.route.includes("[") ? "" : page.route) }}
+      page={{ id: page.id, route: page.route, name: page.name, url: lpPublicUrl(site.production_url, page.route) }}
       versions={(versions ?? []) as Version[]}
       seoDefaults={SEO_DEFAULTS[page.route] ?? {}}
       contentFields={contentFieldsFor(page.route)}

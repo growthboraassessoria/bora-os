@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requirePerm } from "@/lib/auth";
-import { SITE_ID } from "@/lib/builder";
+import { SITE_ID, lpPublicUrl, rewriteLpUrl } from "@/lib/builder";
 import { dateTime } from "@/lib/format";
 import { PageHead, Panel, Chip, th, td, KV } from "@/components/ui";
 
@@ -41,8 +41,8 @@ export default async function Conteudo() {
           </table>
         </Panel>
         <Panel eyebrow="Site" title="Conexão com a LP">
-          <KV k="Endereço" v={<a href={site?.production_url} target="_blank" rel="noreferrer" className="hover:underline">{site?.domain}</a>} />
-          <KV k="Revalidação" v={<span className="mono text-[11.5px]">{site?.revalidate_url?.replace(/^https?:\/\//, "") ?? "—"}</span>} />
+          <KV k="Endereço" v={<a href={lpPublicUrl(site?.production_url)} target="_blank" rel="noreferrer" className="hover:underline">{lpPublicUrl(site?.production_url).replace(/^https?:\/\//, "")}</a>} />
+          <KV k="Revalidação" v={<span className="mono text-[11.5px]">{rewriteLpUrl(site?.revalidate_url, "/api/revalidate").replace(/^https?:\/\//, "")}</span>} />
           <KV k="Status" v={site?.status} />
           <p className="mt-3 text-fg-3">Ao publicar, o OS avisa a LP por uma chamada assinada. A LP precisa ter a rota <span className="mono">/api/revalidate</span> e ler o conteúdo publicado: é o contrato do Builder, descrito na arquitetura.</p>
         </Panel>

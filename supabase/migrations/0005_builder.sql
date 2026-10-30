@@ -109,7 +109,7 @@ create table builder.lead_tags (
 );
 
 insert into builder.sites (id, name, domain, production_url, revalidate_url)
-values ('vamos-em-frente', 'BORA, Vamos em Frente', 'lp-bora-campanha-nacional.vercel.app', 'https://lp-bora-campanha-nacional.vercel.app', 'https://lp-bora-campanha-nacional.vercel.app/api/revalidate');
+values ('vamos-em-frente', 'BORA, Vamos em Frente', 'cpn.boraassessoria.com', 'https://cpn.boraassessoria.com', 'https://cpn.boraassessoria.com/api/revalidate');
 insert into builder.pages (site_id, route, name, sort) values
   ('vamos-em-frente', '/', 'Página inicial', 10),
   ('vamos-em-frente', '/obrigado', 'Obrigado', 20),

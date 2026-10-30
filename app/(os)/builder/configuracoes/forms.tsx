@@ -30,7 +30,7 @@ export function SettingsForm({ settings, site, canEdit, canPublish }: { settings
             <Field label="Vagas de Fundador por cidade" hint="Founding 50."><input type="number" min={1} max={1000} disabled={!canEdit} value={s.founder_slots ?? 50} onChange={(e) => setS({ ...s, founder_slots: Number(e.target.value) })} className={`${inputCls} mono`} /></Field>
           </div>
           {txt("checkout_url", "Checkout do Fundador", "URL https. Vazio = botão mostra “em breve”.", true)}
-          {txt("short_domain", "Domínio curto do link de indicação", "Ex.: bora.com.br (sem https). Só quando o domínio apontar para a LP.", true)}
+          {txt("short_domain", "Domínio curto do link de indicação", "Sem https. Hoje: cpn.boraassessoria.com.", true)}
           <div className="grid gap-3 sm:grid-cols-2">
             {txt("ga_id", "GA4 (ID de medição)", "G-XXXXXXX", true)}
             {txt("pixel_id", "Meta Pixel (ID)", undefined, true)}
@@ -54,8 +54,8 @@ export function SettingsForm({ settings, site, canEdit, canPublish }: { settings
       <Panel eyebrow="Conexão" title="Endereços do site">
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); start(async () => { const r = await saveSite(st); setMsg(r.ok ? { ok: true, text: "Endereços salvos." } : { ok: false, text: r.error }); router.refresh(); }); }}>
           <Field label="Nome"><input disabled={!canEdit} value={st.name} onChange={(e) => setSt({ ...st, name: e.target.value })} className={inputCls} /></Field>
-          <Field label="URL de produção"><input disabled={!canEdit} value={st.production_url} onChange={(e) => setSt({ ...st, production_url: e.target.value })} className={`${inputCls} mono text-[12px]`} /></Field>
-          <Field label="URL de revalidação" hint="Rota da LP que recebe o aviso assinado de publicação."><input disabled={!canEdit} value={st.revalidate_url ?? ""} onChange={(e) => setSt({ ...st, revalidate_url: e.target.value })} className={`${inputCls} mono text-[12px]`} /></Field>
+          <Field label="URL de produção"><input disabled={!canEdit} value={st.production_url} onChange={(e) => setSt({ ...st, production_url: e.target.value })} placeholder="https://cpn.boraassessoria.com" className={`${inputCls} mono text-[12px]`} /></Field>
+          <Field label="URL de revalidação" hint="Rota da LP que recebe o aviso assinado de publicação."><input disabled={!canEdit} value={st.revalidate_url ?? ""} onChange={(e) => setSt({ ...st, revalidate_url: e.target.value })} placeholder="https://cpn.boraassessoria.com/api/revalidate" className={`${inputCls} mono text-[12px]`} /></Field>
           {canEdit && <Button disabled={busy}>Salvar endereços</Button>}
         </form>
       </Panel>

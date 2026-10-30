@@ -24,6 +24,17 @@ const TOOLS: Record<string, ToolDef> = {
     }),
   },
   ver_cadastro: { schema: z.object({ bora_id: z.union([z.string(), z.number()]).describe("Ex.: 417 ou #0417").optional(), codigo: z.string().optional(), revelar: z.boolean().describe("Contato completo; exige permissão e fica registrado.").optional() }), map: (a) => ({ ...a, bora_id: a.bora_id == null ? undefined : String(a.bora_id) }) },
+  exportar_cadastros: {
+    schema: z.object({
+      uf, cidade: z.string().optional(), site: z.string().optional(),
+      fonte: z.string().optional(), origem: z.string().optional(),
+      indicado: z.boolean().optional(), fundador: z.boolean().optional(), respondeu: z.boolean().optional(), marketing: z.boolean().optional(),
+      criado_desde: iso, criado_ate: iso, atualizado_desde: iso,
+      limite: z.number().int().min(1).max(100).optional(), pular: z.number().int().min(0).optional(),
+      incluir_anonimizados: z.boolean().optional(),
+    }),
+  },
+  ver_cadastro_completo: { schema: z.object({ bora_id: z.union([z.string(), z.number()]).optional(), codigo: z.string().optional(), id: z.string().optional() }), map: (a) => ({ ...a, bora_id: a.bora_id == null ? undefined : String(a.bora_id) }) },
   ranking_cidades: { schema: z.object({ uf }) },
   rede_indicacao: { schema: z.object({ codigo: z.string().min(3) }) },
   origem_cadastros: { schema: z.object({ de: iso, ate: iso, toque: z.enum(["primeiro", "ultimo"]).optional() }), map: (a) => ({ ...a, toque: a.toque === "primeiro" ? "first" : "last" }) },

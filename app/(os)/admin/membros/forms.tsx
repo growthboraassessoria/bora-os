@@ -39,6 +39,37 @@ function UfChooser({ value, onChange }: { value: string[]; onChange: (v: string[
   );
 }
 
+export function NewOperator() {
+  const [ufs, setUfs] = useState<string[]>([]);
+  const [pw, setPw] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const stepUp = useStepUp();
+  const router = useRouter();
+  if (pw) return <Panel eyebrow="Operador criado" title="Senha provisória"><Secret label="Senha" value={pw} onDone={() => { setPw(null); router.refresh(); }} /></Panel>;
+  return (
+    <Panel eyebrow="Unidades" title="Acesso só ao Operador">
+      <p className="mb-3 text-[12.5px] text-fg-2">Para a recepção da praça. A pessoa entra em /operador, lê o QR da carteirinha ou busca o cadastro, e confirma a entrada. Não vê o resto do BORA OS.</p>
+      <form className="space-y-3" onSubmit={(e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        start(async () => {
+          const r = await createMember({ email: f.get("email"), full_name: f.get("full_name"), role: "operador", ufs });
+          if (stepUp(r)) return;
+          if (!r.ok) return setErr(r.error);
+          setErr(null); setPw(r.data!.password);
+        });
+      }}>
+        {err && <p className="rounded-sm border border-danger/40 bg-danger-soft px-3 py-2 text-danger">{err}</p>}
+        <Field label="Nome completo"><input name="full_name" required className={inputCls} /></Field>
+        <Field label="E-mail"><input name="email" type="email" required className={inputCls} /></Field>
+        <Field label="Escopo de UF" hint="Nenhuma marcada = valida cadastros de qualquer estado."><UfChooser value={ufs} onChange={setUfs} /></Field>
+        <Button variant="primary" disabled={busy}>{busy ? "Criando…" : "Criar operador"}</Button>
+      </form>
+    </Panel>
+  );
+}
+
 export function NewMember({ roles }: { roles: Role[] }) {
   const [role, setRole] = useState(roles.find((r) => r.slug === "leitura")?.slug ?? roles[0]?.slug ?? "");
   const [ufs, setUfs] = useState<string[]>([]);
@@ -68,6 +99,7 @@ export function NewMember({ roles }: { roles: Role[] }) {
             {roles.filter((r) => r.slug).map((r) => <option key={r.id} value={r.slug!}>{r.name}</option>)}
           </select>
         </Field>
+        {role === "operador" && <p className="rounded-sm bg-signal-soft px-3 py-2 text-[12.5px] text-fg">Só a área Operador: lê o QR da carteirinha e confirma a entrada na unidade. Não vê o Builder.</p>}
         <Field label="Escopo de UF" hint="Nenhuma marcada = vê todo o Brasil."><UfChooser value={ufs} onChange={setUfs} /></Field>
         <Button variant="primary" disabled={busy}>{busy ? "Criando…" : "Criar acesso"}</Button>
         <p className="text-[11.5px] text-fg-3">Papéis personalizados entram depois, na ficha do membro.</p>

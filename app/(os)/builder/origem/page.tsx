@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requirePerm } from "@/lib/auth";
-import { SITE_ID } from "@/lib/builder";
+import { SITE_ID, lpPublicUrl } from "@/lib/builder";
 import { num, pct, ratio, periodRange, delta as deltaOf } from "@/lib/format";
 import { PageHead, Panel, Empty, Stat, Bar, Chip, th, td, cx } from "@/components/ui";
 import { PeriodPicker, UfPicker } from "@/components/builder/Filters";
@@ -68,8 +68,7 @@ export default async function Origem({ searchParams }: { searchParams: Promise<S
   const maxMed = d.by_medium[0]?.leads ?? 0;
   const maxUf = d.by_uf[0]?.leads ?? 0;
   const maxCamp = d.by_campaign[0]?.leads ?? 0;
-  const prod = site.data?.production_url;
-  const base = (prod?.includes("cpn.boraassessoria.com") ? prod : "https://cpn.boraassessoria.com").replace(/\/?$/, "/");
+  const base = `${lpPublicUrl(site.data?.production_url)}/`;
   const conv = ratio(k.leads, k.visitors);
   const aSame = d.attribution;
 
