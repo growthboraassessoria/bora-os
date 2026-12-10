@@ -38,7 +38,8 @@ if [ "$MODO" != "--so-vercel" ]; then
   else
     git commit -q -m "$MSG"
   fi
-  git push origin "$(git branch --show-current)"
+  # O repositório é da conta growthboraassessoria; usa o login dela só neste push (a conta ativa do gh não muda).
+  GH_TOKEN="$(gh auth token --user growthboraassessoria)" git push origin "$(git branch --show-current)"
 fi
 
 if [ "$MODO" != "--so-git" ]; then
