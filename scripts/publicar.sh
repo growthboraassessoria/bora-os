@@ -44,7 +44,8 @@ fi
 
 if [ "$MODO" != "--so-git" ]; then
   echo "▸ 4/4 Publicando na Vercel (produção)…"
-  vercel deploy --prod --yes --scope bora-assessoria
+  # Login da Vercel da BORA fica em ~/.vercel-bora (o login padrão da máquina é de outra conta).
+  vercel deploy --prod --yes --scope bora-assessoria --global-config "$HOME/.vercel-bora"
 fi
 
 echo "✓ Pronto."
