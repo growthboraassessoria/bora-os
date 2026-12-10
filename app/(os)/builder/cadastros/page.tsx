@@ -2,8 +2,9 @@ import Link from "next/link";
 import { requirePerm } from "@/lib/auth";
 import { rpc, type LeadRow, type LeadDetail } from "@/lib/builder";
 import { filtersFrom } from "@/lib/leadFilters";
+import { searchLeads } from "@/lib/searchLeads";
 import { boraId, num, date } from "@/lib/format";
-import { Chip, Empty, cx } from "@/components/ui";
+import { Chip, Empty, inspectorWrap, cx } from "@/components/ui";
 import { Avatar } from "@/components/Avatar";
 import { ChevronRight } from "lucide-react";
 import { signAvatarRows } from "@/lib/avatar";
@@ -29,7 +30,7 @@ export default async function Cadastros({ searchParams }: { searchParams: Promis
   let error: string | null = null;
   let res: { total: number; rows: LeadRow[]; pii: boolean } = { total: 0, rows: [], pii: false };
   try {
-    res = await rpc(a.db, "search_leads", { f: { ...filtersFrom(sp), limit: PAGE, offset: (page - 1) * PAGE } });
+    res = await searchLeads(a.db, { ...filtersFrom(sp), limit: PAGE, offset: (page - 1) * PAGE });
   } catch (e) {
     error = (e as Error).message.includes("pii") ? "Buscar por e-mail, telefone ou CPF exige a permissão de dados pessoais." : "Não foi possível buscar agora.";
   }
@@ -101,7 +102,7 @@ export default async function Cadastros({ searchParams }: { searchParams: Promis
       </div>
 
       {selected && (
-        <div className="fixed inset-0 z-50 max-xl:[animation:sheet-up_280ms_cubic-bezier(0.32,0.72,0,1)] max-md:pt-[env(safe-area-inset-top)] max-md:bg-surface xl:static xl:z-auto">
+        <div className={inspectorWrap}>
           <Inspector key={selected.id + (selected.updated_at ?? "")} lead={selected} closeHref={closeHref}
             perms={{ edit: a.perms.has("builder.leads.edit"), anonymize: a.perms.has("builder.leads.anonymize"), delete: a.perms.has("builder.leads.delete"), pii: a.perms.has("builder.leads.pii") }} />
         </div>

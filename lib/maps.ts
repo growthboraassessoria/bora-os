@@ -6,19 +6,26 @@ export type GLatLng = { lat: () => number; lng: () => number };
 export type GMaps = {
   Map: new (el: HTMLElement, opts: Record<string, unknown>) => GMap;
   LatLng: new (lat: number, lng: number) => GLatLng;
+  LatLngBounds: new () => { extend: (ll: { lat: number; lng: number } | GLatLng) => void };
   OverlayView: { new (): GOverlay; preventMapHitsAndGesturesFrom: (el: HTMLElement) => void };
   importLibrary: (name: string) => Promise<Record<string, unknown>>;
-  event: { addListenerOnce: (t: unknown, n: string, fn: () => void) => void };
+  event: {
+    addListenerOnce: (t: unknown, n: string, fn: () => void) => void;
+    addListener: (t: unknown, n: string, fn: (...args: unknown[]) => void) => { remove: () => void };
+  };
 };
 
 export type GMap = {
   setOptions: (opts: Record<string, unknown>) => void;
   moveCamera: (cam: Record<string, unknown>) => void;
+  setZoom: (z: number) => void;
+  panTo: (ll: { lat: number; lng: number }) => void;
+  fitBounds: (b: unknown, padding?: number | Record<string, number>) => void;
   getTilt: () => number;
   getHeading: () => number;
   getZoom: () => number | undefined;
   getCenter: () => { lat: () => number; lng: () => number } | undefined;
-  addListener: (name: string, fn: () => void) => { remove: () => void };
+  addListener: (name: string, fn: (...args: unknown[]) => void) => { remove: () => void };
 };
 
 type GOverlay = {
@@ -76,7 +83,10 @@ export function loadMaps(): Promise<GMaps> {
 export async function loadMaps3d() {
   const maps = await loadMaps();
   try {
-    return await maps.importLibrary("maps3d");
+    return await Promise.race([
+      maps.importLibrary("maps3d"),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+    ]);
   } catch {
     return null;
   }

@@ -7,3 +7,6 @@ supabase/.temp
 next-env.d.ts
 .qa
 .vercel
+
+# cópias de segurança locais
+*.bak-*

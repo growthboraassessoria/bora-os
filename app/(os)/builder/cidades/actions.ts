@@ -15,7 +15,61 @@ export type MapPerson = {
   photo_url: string | null;
   anonymized: boolean;
   founder: boolean;
+  created_at: string;
+  lat: number | null;
+  lng: number | null;
+  /** gps = aparelho no momento do cadastro; cep = coordenada do CEP/cidade. */
+  source: "gps" | "cep" | null;
 };
+
+function asCoord(v: unknown, max: number) {
+  const n = typeof v === "number" ? v : typeof v === "string" ? Number(v) : NaN;
+  return Number.isFinite(n) && Math.abs(n) <= max ? n : null;
+}
+
+function pointOf(props: Record<string, unknown> | null | undefined) {
+  const lat = asCoord(props?.lat, 90);
+  const lng = asCoord(props?.lng, 180);
+  return lat != null && lng != null ? { lat, lng } : null;
+}
+
+type EvRow = { lead_id: string | null; session_id: string | null; name: string; props: Record<string, unknown> | null; created_at: string };
+
+async function signupPoints(ids: string[]): Promise<Map<string, { lat: number; lng: number }>> {
+  const out = new Map<string, { lat: number; lng: number }>();
+  if (!ids.length) return out;
+  try {
+    const admin = adminClient();
+    const { data: byLead, error } = await admin.from("events")
+      .select("lead_id,session_id,name,props,created_at")
+      .in("lead_id", ids)
+      .in("name", ["form_completed", "geo_located"])
+      .order("created_at", { ascending: false });
+    if (error) return out;
+    const rows = (byLead ?? []) as EvRow[];
+    const sessions = [...new Set(rows.map((e) => e.session_id).filter((s): s is string => !!s))];
+    let extra: EvRow[] = [];
+    if (sessions.length) {
+      const { data } = await admin.from("events")
+        .select("lead_id,session_id,name,props,created_at")
+        .eq("name", "geo_located")
+        .in("session_id", sessions)
+        .order("created_at", { ascending: false });
+      extra = (data ?? []) as EvRow[];
+    }
+    const sessionLead = new Map<string, string>();
+    for (const e of rows) if (e.lead_id && e.session_id && !sessionLead.has(e.session_id)) sessionLead.set(e.session_id, e.lead_id);
+    for (const e of [...rows, ...extra]) {
+      const id = e.lead_id ?? (e.session_id ? sessionLead.get(e.session_id) : null);
+      if (!id || out.has(id)) continue;
+      const pt = pointOf(e.props);
+      if (pt) out.set(id, pt);
+    }
+  } catch {
+    return out;
+  }
+  return out;
+}
 
 export async function cityPeople(slug: string): Promise<ActionResult<{ people: MapPerson[]; total: number }>> {
   try {
@@ -23,20 +77,35 @@ export async function cityPeople(slug: string): Promise<ActionResult<{ people: M
     const city = slug.trim().slice(0, 80);
     if (!city) return { ok: false, error: "Cidade inválida." };
     const res = await rpc<{ total: number; rows: LeadRow[] }>(a.db, "search_leads", { f: { city_slug: city, limit: 80, sort: "created_at", dir: "desc" } });
-    const rows = await signAvatarRows(res.rows);
+    const [rows, { data: cityRow }, gps] = await Promise.all([
+      signAvatarRows(res.rows),
+      a.db.from("cities").select("lat,lng").eq("slug", city).maybeSingle(),
+      signupPoints(res.rows.map((row) => row.id)),
+    ]);
+    const cepLat = asCoord(cityRow?.lat, 90);
+    const cepLng = asCoord(cityRow?.lng, 180);
     return {
       ok: true,
       data: {
         total: res.total,
-        people: rows.map((row) => ({
-          id: row.id,
-          bora_number: row.bora_number,
-          first_name: row.first_name,
-          last_name: row.last_name,
-          photo_url: row.anonymized_at ? null : row.photo_url ?? null,
-          anonymized: !!row.anonymized_at,
-          founder: !!row.founder,
-        })),
+        people: rows.map((row) => {
+          const gpsPt = gps.get(row.id);
+          const lat = gpsPt?.lat ?? cepLat;
+          const lng = gpsPt?.lng ?? cepLng;
+          return {
+            id: row.id,
+            bora_number: row.bora_number,
+            first_name: row.first_name,
+            last_name: row.last_name,
+            photo_url: row.anonymized_at ? null : row.photo_url ?? null,
+            anonymized: !!row.anonymized_at,
+            founder: !!row.founder,
+            created_at: row.created_at,
+            lat: lat ?? null,
+            lng: lng ?? null,
+            source: gpsPt ? "gps" : lat != null ? "cep" : null,
+          };
+        }),
       },
     };
   } catch (e) {

@@ -1,0 +1,11 @@
+# Fica fora do upload para a Vercel: dados locais, variáveis, backups e SQL manual.
+.data
+.env
+.env.*
+node_modules
+.next
+.qa
+supabase/.temp
+supabase/manual
+*.tsbuildinfo
+*.bak*

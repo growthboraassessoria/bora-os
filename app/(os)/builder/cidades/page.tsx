@@ -3,8 +3,8 @@ import { requirePerm } from "@/lib/auth";
 import { rpc, SITE_ID } from "@/lib/builder";
 import { num } from "@/lib/format";
 import { PageHead, Panel, Bar, Chip, Empty, th, td } from "@/components/ui";
-import { UFS, UfPicker } from "@/components/builder/Filters";
-import { stateName, US_UFS } from "@/lib/geo/states";
+import { UfPicker } from "@/components/builder/Filters";
+import { stateName, UFS, US_UFS } from "@/lib/geo/states";
 import { WhatsappLinks } from "./WhatsappLinks";
 import { MissionMap, type MapCity } from "./MissionMap";
 

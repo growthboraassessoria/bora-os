@@ -21,7 +21,7 @@ const NewMember = z.object({
   ufs: z.array(z.string().regex(UF)).max(27),
 });
 
-export async function createMember(input: unknown): Promise<ActionResult<{ password: string }>> {
+export async function createMember(input: unknown): Promise<ActionResult<{ password: string; userId: string; email: string; full_name: string }>> {
   try {
     await actionAuth("admin.members.manage");
     const a = await assertStepUp();
@@ -41,7 +41,7 @@ export async function createMember(input: unknown): Promise<ActionResult<{ passw
       throw r.error;
     }
     revalidatePath("/admin/membros");
-    return { ok: true, data: { password } };
+    return { ok: true, data: { password, userId: data.user.id, email: p.data.email, full_name: p.data.full_name } };
   } catch (e) {
     return fail(e);
   }
@@ -83,11 +83,13 @@ export async function setMemberStatus(userId: string, status: "active" | "suspen
   }
 }
 
-export async function resetPassword(userId: string): Promise<ActionResult<{ password: string }>> {
+export async function resetPassword(userId: string): Promise<ActionResult<{ password: string; email: string; full_name: string }>> {
   try {
     await actionAuth("admin.members.manage");
     const a = await assertStepUp();
     if (userId === a.member.user_id) return { ok: false, error: "Troque a sua senha em Minha conta." };
+    const { data: member } = await a.db.schema("os").from("members").select("email,full_name").eq("user_id", userId).maybeSingle();
+    if (!member) return { ok: false, error: "Membro não encontrado." };
     const admin = adminClient();
     const password = tempPassword();
     const { error } = await admin.auth.admin.updateUserById(userId, { password });
@@ -98,9 +100,24 @@ export async function resetPassword(userId: string): Promise<ActionResult<{ pass
     });
     // A senha pode ter mudado, mas a operação nunca é apresentada como concluída
     // enquanto todas as sessões anteriores não forem revogadas no banco.
-    if (revokeError) throw revokeError;
+    if (revokeError) {
+      const missing = /could not find|does not exist|schema cache/i.test(revokeError.message);
+      if (!missing) throw revokeError;
+      const { error: flagError } = await admin.schema("os").rpc("admin_flag_password", {
+        p_actor: a.member.user_id,
+        p_user_id: userId,
+      });
+      if (flagError) throw flagError;
+      await a.db.schema("os").rpc("end_sessions", { p_user_id: userId });
+      await admin.schema("os").rpc("admin_log", {
+        p_actor: a.member.user_id,
+        p_action: "auth.password_reset",
+        p_entity_id: userId,
+        p_meta: { via: "fallback" },
+      });
+    }
     revalidatePath("/admin/membros");
-    return { ok: true, data: { password } };
+    return { ok: true, data: { password, email: member.email, full_name: member.full_name } };
   } catch (e) {
     return fail(e);
   }

@@ -5,7 +5,7 @@ import { useSetParam, UFS } from "@/components/builder/Filters";
 import { Button, LinkButton, inputCls, cx } from "@/components/ui";
 import { useStepUp } from "@/components/useStepUp";
 import { exportLeads } from "./actions";
-import { filtersFrom } from "@/lib/leadFilters";
+import { filtersFrom, fonteSelectValue, UTM_SOURCE_GROUPS } from "@/lib/leadFilters";
 
 type Props = { sp: Record<string, string | undefined>; allowed: string[] | null; canPii: boolean; canCreate: boolean; canExport: boolean; total: number };
 
@@ -54,9 +54,9 @@ export function LeadFilters({ sp, allowed, canPii, canCreate, canExport, total }
           <option value="">{allowed?.length ? "Meu escopo" : "Todas as UFs"}</option>
           {(allowed?.length ? allowed : UFS).map((u) => <option key={u}>{u}</option>)}
         </select>
-        <select value={sp.origem ?? ""} onChange={(e) => set({ origem: e.target.value || null, page: null })} className="h-10 md:h-8 rounded-[10px] md:rounded-sm border border-line-strong bg-surface px-2 text-[12px]" aria-label="Fonte">
+        <select value={fonteSelectValue(sp.origem)} onChange={(e) => set({ origem: e.target.value || null, page: null })} className="h-10 md:h-8 rounded-[10px] md:rounded-sm border border-line-strong bg-surface px-2 text-[12px]" aria-label="Fonte">
           <option value="">Toda fonte</option>
-          {["instagram", "meta", "whatsapp", "google", "tiktok", "(direto)"].map((s) => <option key={s}>{s}</option>)}
+          {UTM_SOURCE_GROUPS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
         </select>
         {TRI.map((t) => (
           <select key={t.key} value={sp[t.key] ?? ""} onChange={(e) => set({ [t.key]: e.target.value || null, page: null })}

@@ -1,4 +1,4 @@
-import { BRAZIL_CAM, STATE_CAM, US_CAM, US_STATE_CAM, stateName } from "@/lib/geo/states";
+import { BRAZIL_CAM, US_CAM, stateCam, stateName } from "@/lib/geo/states";
 import type { Ev } from "./LiveFeed";
 
 export type CityGeo = { slug: string; name: string; uf: string; lat: number; lng: number };
@@ -17,7 +17,7 @@ export function jitter(lat: number, lng: number, id: string, spread: number) {
 }
 
 function camOf(uf: string) {
-  return STATE_CAM[uf] ?? (US_STATE_CAM[uf] ? { uf, name: stateName(uf), ...US_STATE_CAM[uf] } : null);
+  return stateCam(uf) ?? null;
 }
 
 function cityOfPath(path: string | null) {

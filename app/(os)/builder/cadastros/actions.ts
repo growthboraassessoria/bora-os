@@ -6,6 +6,7 @@ import { rpc, type LeadDetail } from "@/lib/builder";
 import { fail, type ActionResult } from "@/lib/errors";
 import { resolveCep } from "@/lib/cep";
 import { removeAvatar } from "@/lib/avatar";
+import { expandUtmSource } from "@/lib/utmAliases";
 
 const BULK_LIMIT = 50;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -205,14 +206,22 @@ export async function exportLeads(filters: Record<string, unknown>): Promise<Act
   try {
     await actionAuth("builder.leads.export");
     const a = await assertStepUp();
-    const rows: Record<string, unknown>[] = [];
+    const aliases = expandUtmSource(typeof filters.source === "string" ? filters.source : null);
+    const sources = aliases && aliases.length > 1 ? aliases : [typeof filters.source === "string" ? filters.source : null];
+    const byId = new Map<string, Record<string, unknown>>();
     let pii = false;
-    for (let offset = 0; offset < 10_000; offset += 500) {
-      const res = await rpc<{ rows: Record<string, unknown>[]; total: number; pii: boolean }>(a.db, "export_leads", { f: { ...filters, offset } });
-      pii = res.pii;
-      rows.push(...res.rows);
-      if (res.rows.length < 500 || rows.length >= res.total) break;
+    for (const source of sources) {
+      for (let offset = 0; offset < 10_000; offset += 500) {
+        const res = await rpc<{ rows: Record<string, unknown>[]; total: number; pii: boolean }>(a.db, "export_leads", { f: { ...filters, source, offset } });
+        pii = res.pii;
+        for (const r of res.rows) {
+          const id = String(r.id ?? "");
+          if (id) byId.set(id, r);
+        }
+        if (res.rows.length < 500 || byId.size >= res.total) break;
+      }
     }
+    const rows = [...byId.values()];
     const csv = "﻿" + [CSV_COLS.map((c) => c[0]).join(";"), ...rows.map((r) => CSV_COLS.map(([, f]) => csvCell(f(r))).join(";"))].join("\n");
     return { ok: true, data: { csv, rows: rows.length, pii } };
   } catch (e) {

@@ -55,6 +55,61 @@
   --shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
 }
 
+/* Cores das etapas da linha de processo dos pedidos (só nesse painel e nos reflexos dele:
+   estação, medidor de etapas, chip da tabela, linha do tempo da ficha e ação em massa).
+   Tons dessaturados; todos passam de 4,5:1 como texto no fundo e na superfície de cada tema.
+   Âmbar (atraso) e vermelho (exceção) ficam de fora da paleta para não confundir. */
+:root,
+[data-theme="dark"] {
+  --st-recebido: #9aa4b5; /* ardósia */
+  --st-pagamento: #7ea6d6; /* azul */
+  --st-processamento: #a89bd9; /* violeta */
+  --st-separacao: #c998c3; /* malva */
+  --st-pronto: #6db6ab; /* verde-água */
+  --st-retirado: #95b98b; /* sálvia */
+}
+[data-theme="light"] {
+  --st-recebido: #56627a;
+  --st-pagamento: #2d5f9e;
+  --st-processamento: #5f4aa8;
+  --st-separacao: #8f3f86;
+  --st-pronto: #106f64;
+  --st-retirado: #3b6d32;
+}
+/* Cada peça diz a sua etapa com a classe st-<etapa>; dentro dela, --st é a cor (use bg-(--st), text-(--st) etc.). */
+.st-recebido { --st: var(--st-recebido); }
+.st-pagamento { --st: var(--st-pagamento); }
+.st-processamento { --st: var(--st-processamento); }
+.st-separacao { --st: var(--st-separacao); }
+.st-pronto { --st: var(--st-pronto); }
+.st-retirado { --st: var(--st-retirado); }
+.st-ex { --st: var(--danger); }
+
+/* Esteira entre estações: traço que anda da cor de uma etapa (--a) para a da próxima (--b). */
+.flow-track {
+  background: linear-gradient(90deg, var(--a), var(--b));
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px);
+  mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px);
+  opacity: 0.55;
+}
+.flow-track[data-on="1"] {
+  opacity: 1;
+  animation: flow-x 900ms linear infinite;
+}
+@keyframes flow-x {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to { -webkit-mask-position: 10px 0; mask-position: 10px 0; }
+}
+/* Atraso: ponto âmbar que pulsa devagar. */
+@keyframes late-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warning) 55%, transparent); }
+  50% { box-shadow: 0 0 0 4px transparent; }
+}
+.late-dot {
+  background: var(--warning);
+  animation: late-pulse 1.8s ease-in-out infinite;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -155,12 +210,22 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation; /* sem zoom de toque duplo */
+  /* Só rolar: sem pinça e sem zoom de toque duplo (vale para a página inteira; o resto da trava está em ZoomLock.tsx). */
+  touch-action: pan-x pan-y;
 }
 body {
   overscroll-behavior: none;
 }
 @media (max-width: 767px) {
+  /* Nada empurra a página para o lado (o que parece zoom solto); as faixas que rolam de lado continuam rolando. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  /* Segurar o dedo num link ou imagem não abre a prévia do Safari, como num app. */
+  body {
+    -webkit-touch-callout: none;
+  }
   /* iOS dá zoom em campo com fonte menor que 16px: no celular, todo campo tem 16px. */
   input,
   select,
@@ -204,6 +269,14 @@ body {
   }
   to {
     transform: translateY(0);
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 @keyframes fade-in {

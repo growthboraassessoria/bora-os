@@ -4,15 +4,15 @@
 // Celular: como um app de iOS — barra de título no topo, abas embaixo e a folha "Mais" com o resto.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Blocks, Cable, ShieldCheck, UserRound, LogOut, Sun, Moon, LayoutDashboard, Users, Share2, Radio, Ellipsis, ChevronRight, X, PanelLeft, PanelLeftClose, ScanLine } from "lucide-react";
+import { Blocks, Cable, ShieldCheck, UserRound, LogOut, Sun, Moon, LayoutDashboard, Users, Share2, Radio, Ellipsis, ChevronRight, X, PanelLeft, PanelLeftClose, ScanLine, ShoppingBag, ReceiptText, CreditCard, Waves, FolderKanban, Package, Flag, Timer, ClipboardList, Route } from "lucide-react";
 import { useEffect, useState } from "react";
-import { MODULES, type NavModule } from "./nav";
+import { MODULES, itemAllowed, type NavModule } from "./nav";
 import { Shield, Logo } from "../Logo";
 import { cx } from "../ui";
 import { CommandK } from "./CommandK";
 import { toggleTheme } from "./actions";
 
-const ICON = { builder: Blocks, mcp: Cable, admin: ShieldCheck, conta: UserRound, operador: ScanLine };
+const ICON = { builder: Blocks, mcp: Cable, admin: ShieldCheck, conta: UserRound, operador: ScanLine, loja: ShoppingBag, tri: Waves, proj: FolderKanban, boston: Flag };
 
 const TABS = [
   { href: "/builder", label: "Painel", icon: LayoutDashboard, perm: "builder.dashboard.read", exact: true },
@@ -20,6 +20,23 @@ const TABS = [
   { href: "/builder/indicacoes", label: "Indicações", icon: Share2, perm: "builder.referrals.read" },
   { href: "/builder/eventos", label: "Ao vivo", icon: Radio, perm: "builder.analytics.read" },
 ] as const;
+
+// Abas do celular dentro do módulo Loja.
+const LOJA_TABS = [
+  { href: "/loja", label: "Painel", icon: LayoutDashboard, perm: "loja.dashboard.read", exact: true },
+  { href: "/loja/pedidos", label: "Pedidos", icon: ReceiptText, perm: "loja.orders.read" },
+  { href: "/loja/retirada", label: "Retirada", icon: ScanLine, perm: "loja.pickup" },
+  { href: "/loja/produtos", label: "Produtos", icon: Package, perm: "loja.dashboard.read" },
+  { href: "/loja/pagamentos", label: "Pagamentos", icon: CreditCard, perm: "loja.orders.read" },
+] as const;
+// Abas do celular dentro do módulo Road to Boston (o resto fica em "Mais"). `any` = papéis do projeto (marcas rtb:*).
+const BOSTON_TABS = [
+  { href: "/boston", label: "Visão", icon: LayoutDashboard, perm: "boston.read", exact: true, any: ["rtb:super_admin", "rtb:growth", "rtb:technical_director", "rtb:commercial", "rtb:coach", "rtb:membership_verifier"] },
+  { href: "/boston/triagem", label: "Triagem", icon: Timer, perm: "boston.read", any: ["rtb:super_admin", "rtb:technical_director"] },
+  { href: "/boston/candidatos", label: "Candidatos", icon: ClipboardList, perm: "boston.read", any: ["rtb:super_admin", "rtb:technical_director", "rtb:coach", "rtb:commercial", "rtb:membership_verifier"] },
+  { href: "/boston/jornadas", label: "Jornadas", icon: Route, perm: "boston.read", any: ["rtb:super_admin", "rtb:technical_director", "rtb:coach"] },
+] as const;
+type Tab = (typeof TABS)[number] | (typeof LOJA_TABS)[number] | (typeof BOSTON_TABS)[number];
 
 function activeModule(path: string) {
   return MODULES.find((m) => path === m.href || path.startsWith(`/${m.id}`)) ?? MODULES[0];
@@ -57,45 +74,49 @@ export function Shell({ perms, name, roles, theme, navCollapsed = false, signOut
   }, []);
   const visible = (m: NavModule) => {
     if (m.id === "operador") return has.has("operador.checkin") || has.has("builder.leads.read");
-    return m.items.some((i) => !i.perm || has.has(i.perm));
+    return m.items.some((i) => itemAllowed(i, has));
   };
   const current = mod.items.find((i) => (i.exact ? path === i.href : path.startsWith(i.href)));
   const crumbs = ["BORA OS", mod.label, current?.label].filter(Boolean);
-  const tabs = TABS.filter((t) => has.has(t.perm));
-  const tabOn = (t: (typeof TABS)[number]) => ("exact" in t && t.exact ? path === t.href : path.startsWith(t.href));
+  const tabs: Tab[] = (mod.id === "loja" ? [...LOJA_TABS] : mod.id === "boston" ? [...BOSTON_TABS] : [...TABS])
+    .filter((t) => has.has(t.perm) && (!("any" in t) || (t.any as readonly string[]).some((x) => has.has(x))));
+  const tabOn = (t: Tab) => ("exact" in t && t.exact ? path === t.href : path.startsWith(t.href));
   const inTabs = tabs.some(tabOn);
 
   return (
     <div className="flex h-dvh overflow-hidden bg-bg">
       {/* ── Computador: trilho ── */}
-      <nav className="hidden w-14 shrink-0 flex-col items-center border-r border-line bg-surface md:flex" aria-label="Módulos">
+      <nav className="hidden w-20 shrink-0 flex-col items-center border-r border-line bg-surface md:flex" aria-label="Módulos">
         <Link href="/builder" className="grid h-12 w-full place-items-center border-b border-line" aria-label="Início">
           <Shield size={16} />
         </Link>
-        <div className="flex flex-1 flex-col gap-1 py-2">
+        <div className="flex flex-1 flex-col gap-0.5 overflow-y-auto py-2">
           {MODULES.filter((m) => m.id !== "conta" && visible(m)).map((m) => {
             const Icon = ICON[m.icon];
             const on = mod.id === m.id;
             return (
               <Link key={m.id} href={m.href} title={m.label} aria-current={on ? "page" : undefined}
-                className={cx("relative grid h-10 w-14 place-items-center text-fg-3 transition-colors hover:text-fg", on && "text-fg")}>
+                className={cx("relative flex w-20 flex-col items-center gap-1 px-1 py-2 text-fg-3 transition-colors hover:text-fg", on && "text-fg")}>
                 {on && <span className="absolute inset-y-2 left-0 w-[2px] bg-active" />}
                 <Icon size={18} strokeWidth={1.6} />
+                <span className="w-full text-center text-[10px] leading-tight">{m.label}</span>
               </Link>
             );
           })}
         </div>
         <div className="flex flex-col gap-1 border-t border-line py-2">
           <form action={toggleTheme}>
-            <button title={theme === "dark" ? "Tema claro" : "Tema escuro"} className="grid h-10 w-14 place-items-center text-fg-3 hover:text-fg">
+            <button title={theme === "dark" ? "Tema claro" : "Tema escuro"} className="flex w-20 flex-col items-center gap-1 py-2 text-fg-3 hover:text-fg">
               {theme === "dark" ? <Sun size={17} strokeWidth={1.6} /> : <Moon size={17} strokeWidth={1.6} />}
+              <span className="text-[10px] leading-tight">{theme === "dark" ? "Tema claro" : "Tema escuro"}</span>
             </button>
           </form>
-          <Link href="/conta" title="Minha conta" className={cx("grid h-10 w-14 place-items-center text-fg-3 hover:text-fg", mod.id === "conta" && "text-fg")}>
+          <Link href="/conta" title="Minha conta" className={cx("flex w-20 flex-col items-center gap-1 py-2 text-fg-3 hover:text-fg", mod.id === "conta" && "text-fg")}>
             <UserRound size={17} strokeWidth={1.6} />
+            <span className="text-[10px] leading-tight">Minha conta</span>
           </Link>
           <form action={signOut}>
-            <button title="Sair" className="grid h-10 w-14 place-items-center text-fg-3 hover:text-fg"><LogOut size={17} strokeWidth={1.6} /></button>
+            <button title="Sair" className="flex w-20 flex-col items-center gap-1 py-2 text-fg-3 hover:text-fg"><LogOut size={17} strokeWidth={1.6} /><span className="text-[10px] leading-tight">Sair</span></button>
           </form>
         </div>
       </nav>
@@ -112,7 +133,7 @@ export function Shell({ perms, name, roles, theme, navCollapsed = false, signOut
           </div>
           <p className="eyebrow px-4 pb-1 pt-4">{mod.label}</p>
           <div className="flex-1 overflow-y-auto pb-2">
-            {mod.items.filter((i) => !i.perm || has.has(i.perm)).map((i) => {
+            {mod.items.filter((i) => itemAllowed(i, has)).map((i) => {
               const on = i.exact ? path === i.href : path.startsWith(i.href);
               return (
                 <Link key={i.href} href={i.href}
@@ -205,7 +226,7 @@ export function Shell({ perms, name, roles, theme, navCollapsed = false, signOut
                 <section key={m.id}>
                   <p className="eyebrow mb-1.5 px-3">{m.label}</p>
                   <ul className="overflow-hidden rounded-[12px] bg-surface-2">
-                    {m.items.filter((i) => !i.perm || has.has(i.perm)).map((i) => {
+                    {m.items.filter((i) => itemAllowed(i, has)).map((i) => {
                       const on = i.exact ? path === i.href : path.startsWith(i.href);
                       return (
                         <li key={i.href} className="border-b border-line last:border-0">

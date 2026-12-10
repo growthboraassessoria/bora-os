@@ -2,9 +2,10 @@
 // Seletor de período e de UF que vive na URL (dá para compartilhar o link da visão).
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PERIODS } from "@/lib/format";
+import { UFS } from "@/lib/geo/states";
 import { cx } from "../ui";
 
-export const UFS = ["AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG","MS","MT","PA","PB","PE","PI","PR","RJ","RN","RO","RR","RS","SC","SE","SP","TO"];
+export { UFS };
 
 export function useSetParam() {
   const router = useRouter();

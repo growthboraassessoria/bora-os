@@ -50,7 +50,7 @@ export function Inspector({ lead, perms, closeHref }: { lead: LeadDetail; perms:
     <aside
       className={cx(
         "flex h-full w-full flex-col border-l border-line bg-surface transition-[width] duration-200",
-        expanded ? "xl:w-[min(760px,60vw)] 2xl:w-[min(880px,58vw)]" : "xl:w-[400px]",
+        expanded ? "md:w-[min(760px,100vw)] xl:w-[min(760px,60vw)] 2xl:w-[min(880px,58vw)]" : "md:w-[400px]",
       )}
       aria-label="Ficha do cadastro"
     >

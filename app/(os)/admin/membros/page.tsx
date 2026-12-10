@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requirePerm } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/admin";
 import { ago, dateTime } from "@/lib/format";
-import { PageHead, Panel, Chip, th, td, cx } from "@/components/ui";
+import { PageHead, Panel, Chip, inspectorWrap, th, td, cx } from "@/components/ui";
 import { NewMember, NewOperator, MemberPanel, type MemberView } from "./forms";
 
 export const metadata = { title: "Membros" };
@@ -32,7 +32,7 @@ export default async function Membros({ searchParams }: { searchParams: Promise<
   return (
     <div className="flex h-full min-h-0">
       <div className="min-w-0 flex-1 overflow-y-auto p-4 md:p-6">
-        <PageHead eyebrow="Admin · Membros" title="Quem acessa o BORA OS" desc="Todo membro entra com senha e Google Authenticator. Quem é criado aqui recebe uma senha provisória e troca no primeiro acesso." />
+        <PageHead eyebrow="Admin · Membros" title="Quem acessa o BORA OS" desc="Todo membro entra com senha e Google Authenticator. Ao criar um acesso, a senha provisória aparece na hora para copiar e enviar. A pessoa troca no primeiro acesso." />
         <div className="grid gap-4 xl:grid-cols-3">
           <Panel eyebrow={`${view.length} membros`} title="Membros" pad={false} className="xl:col-span-2">
             <div className="overflow-x-auto">
@@ -60,7 +60,7 @@ export default async function Membros({ searchParams }: { searchParams: Promise<
         </div>
       </div>
       {sel && (
-        <div className="fixed inset-0 z-30 xl:static xl:z-auto">
+        <div className={inspectorWrap}>
           <MemberPanel key={sel.user_id} m={sel} roles={roles ?? []} sessions={sessions} me={a.member.user_id} canSecurity={a.perms.has("admin.security.manage")} />
         </div>
       )}

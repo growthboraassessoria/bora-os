@@ -4,8 +4,7 @@ import { useRouter } from "next/navigation";
 import { Plus, X } from "lucide-react";
 import { Button, Chip, Field, inputCls, cx } from "@/components/ui";
 import { num } from "@/lib/format";
-import { UFS } from "@/components/builder/Filters";
-import { stateName, US_UFS } from "@/lib/geo/states";
+import { stateName, UFS, US_UFS } from "@/lib/geo/states";
 import { saveWhatsapp, saveCityGroup } from "./actions";
 
 export type GroupState = { uf: string; name: string; whatsapp_url: string | null; leads: number };

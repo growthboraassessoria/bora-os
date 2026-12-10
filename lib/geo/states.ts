@@ -1,10 +1,12 @@
 // Centro de cada UF para a câmera do mapa. Aproximação do centro geográfico, não da capital.
-import { US_STATE_NAMES } from "./us-names";
+import { US_STATE_CAM, US_STATE_NAMES } from "./us-names";
 
 export type StateCam = { uf: string; name: string; lat: number; lng: number; zoom: number };
 
 export const WORLD_CAM = { lat: -14.2, lng: -52.9, zoom: 3.55, tilt: 18, heading: -28 };
 export const BRAZIL_CAM = { lat: -14.2, lng: -51.5, zoom: 4.55, tilt: 28, heading: -12 };
+
+export const UFS = ["AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG","MS","MT","PA","PB","PE","PI","PR","RJ","RN","RO","RR","RS","SC","SE","SP","TO"];
 
 export const STATE_CAM: Record<string, StateCam> = {
   AC: { uf: "AC", name: "Acre", lat: -9.02, lng: -70.81, zoom: 6.6 },
@@ -34,15 +36,44 @@ export const STATE_CAM: Record<string, StateCam> = {
   SE: { uf: "SE", name: "Sergipe", lat: -10.57, lng: -37.39, zoom: 8.4 },
   SP: { uf: "SP", name: "São Paulo", lat: -22.26, lng: -48.72, zoom: 6.7 },
   TO: { uf: "TO", name: "Tocantins", lat: -10.16, lng: -48.33, zoom: 6.3 },
-  "US-FL": { uf: "US-FL", name: "Florida", lat: 27.66, lng: -81.52, zoom: 6.4 },
 };
 
 export function stateName(uf: string) {
   return STATE_CAM[uf]?.name ?? US_STATE_NAMES[uf] ?? uf;
 }
 
+export function stateCam(uf: string): StateCam | undefined {
+  if (STATE_CAM[uf]) return STATE_CAM[uf];
+  const us = US_STATE_CAM[uf];
+  if (!us) return undefined;
+  return { uf, name: stateName(uf), ...us };
+}
+
 export { US_STATE_NAMES, US_UFS, US_CAM, US_STATE_CAM } from "./us-names";
 
 export function altitudeForZoom(zoom: number) {
   return Math.round(4.2e7 / Math.pow(2, zoom - 1));
+}
+
+function foldName(s: string) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+const NAME_TO_UF: Record<string, string> = {
+  ...Object.fromEntries(Object.values(STATE_CAM).map((s) => [foldName(s.name), s.uf])),
+  ...Object.fromEntries(Object.entries(US_STATE_NAMES).map(([uf, name]) => [foldName(name), uf])),
+};
+
+/** UF a partir do geocoder do Google (sigla, nome por extenso e país). */
+export function ufFromLabel(short: string, long: string, country?: string) {
+  const s = short.trim().toUpperCase();
+  const c = (country ?? "").trim().toUpperCase();
+  const us = c === "US" || c === "USA" || c === "UNITED STATES" || c === "UNITED STATES OF AMERICA";
+  if (us && US_STATE_NAMES[`US-${s}`]) return `US-${s}`;
+  if (!us && STATE_CAM[s]) return s;
+  return NAME_TO_UF[foldName(long)] ?? NAME_TO_UF[foldName(short)] ?? (STATE_CAM[s] ? s : null);
+}
+
+export function foldPlace(s: string) {
+  return foldName(s);
 }

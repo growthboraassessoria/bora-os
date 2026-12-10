@@ -11,12 +11,12 @@ export function Panel({ title, eyebrow, right, children, className, pad = true }
   return (
     <section className={cx("rounded-md border border-line bg-surface", className)}>
       {(title || eyebrow || right) && (
-        <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
+        <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5 border-b border-line px-4 py-3">
           <div className="min-w-0">
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             {title && <h2 className="mt-0.5 truncate text-[13.5px] font-semibold text-fg">{title}</h2>}
           </div>
-          {right && <div className="flex shrink-0 items-center gap-2">{right}</div>}
+          {right && <div className="flex min-w-0 shrink-0 items-center gap-2 max-sm:w-full max-sm:shrink">{right}</div>}
         </header>
       )}
       <div className={pad ? "p-4" : ""}>{children}</div>
@@ -43,7 +43,7 @@ export function Stat({ label, value, prev, cur, hint, invert, signal }: { label:
   return (
     <div className="min-w-0 rounded-md border border-line bg-surface px-4 py-3" title={hint}>
       <p className="eyebrow truncate">{label}</p>
-      <p className={cx("num mt-1.5 text-[24px] font-medium leading-none tracking-tight", signal ? "text-signal-text" : "text-fg")}>{value}</p>
+      <p className={cx("num mt-1.5 truncate text-[clamp(18px,5.2vw,24px)] font-medium leading-none tracking-tight", signal ? "text-signal-text" : "text-fg")}>{value}</p>
       <p className="num mt-2 h-4 truncate text-[11px] text-fg-3" title="Comparado ao período anterior de mesmo tamanho">
         {d == null ? (prev === undefined ? "" : "sem base anterior") : (
           <span className={cx(d === 0 ? "" : (up !== !!invert) ? "text-fg-2" : "text-fg-3")}>
@@ -133,6 +133,15 @@ export function Bar({ value, max, className }: { value: number; max: number; cla
     </div>
   );
 }
+
+/**
+ * Moldura da ficha (painel da direita) nas telas de lista + ficha.
+ * Celular: tela cheia, sobe de baixo. Tablet e janela média (md–xl): painel flutuando à direita, a lista continua usável
+ * atrás, como o inspetor de um app do macOS. Tela grande (xl+): coluna fixa ao lado da lista.
+ * A largura fica na própria ficha (md:w-[…]).
+ */
+export const inspectorWrap =
+  "fixed inset-0 z-50 max-md:bg-surface max-md:pt-[env(safe-area-inset-top)] max-md:[animation:sheet-up_280ms_cubic-bezier(0.32,0.72,0,1)] md:left-auto md:shadow-(--shadow) md:[animation:panel-in_240ms_cubic-bezier(0.32,0.72,0,1)] xl:static xl:z-auto xl:shadow-none xl:[animation:none]";
 
 export const th = "eyebrow h-8 border-b border-line px-3 text-left font-normal whitespace-nowrap";
 export const td = "h-8 border-b border-line px-3 whitespace-nowrap";

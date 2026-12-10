@@ -82,6 +82,46 @@ A chave é a mesma do MCP, com as permissões **Exportar cadastros** e **Ver dad
 claude mcp add --transport http bora-os https://os.boraassessoria.com/api/mcp --header "Authorization: Bearer bos_…"
 ```
 
+## Loja (BORA Store)
+
+Módulo `/loja`: painel de e-commerce da BORA Store (`projetos/loja-bora`), no mesmo banco, schema `loja` (migration `0024_loja.sql`).
+
+| Tela | Para quê | Permissão |
+| --- | --- | --- |
+| `/loja` Painel | Receita, pedidos pagos, ticket, peças, conversão, vendas por dia, Pix × cartão, retirada e grade por tamanho, alertas de estoque | `loja.dashboard.read` |
+| `/loja/pedidos` | Lista e busca (ID `BR-XXXXXX`, nº, nome, CPF com 11 dígitos, telefone, e-mail), filtros, ficha com histórico, ações e exportação | `loja.orders.read` |
+| `/loja/retirada` | Balcão do evento: lê o QR do passe ou busca, mostra as peças e confirma a entrega | `loja.pickup` |
+| `/loja/pagamentos` | Recebido por forma, aguardando, vencidos, estornos pendentes | `loja.orders.read` |
+| `/loja/estoque` | Grade por tamanho, ajuste de estoque, preço e visibilidade | ver: `loja.dashboard.read`; editar: `loja.catalog.manage` |
+| `/loja/cupons` | Uso por cupom, criar e desativar | ver: `loja.dashboard.read`; editar: `loja.catalog.manage` |
+
+- **ID do pedido:** `BR-` + 6 caracteres sem 0/O/1/I, gerado no banco (`loja.new_order_code()`). Aparece no passe do cliente e no QR.
+- **Dados pessoais:** CPF, e-mail e telefone mascarados; `loja.orders.pii` revela na ficha (fica na auditoria). A busca por CPF exige os 11 dígitos.
+- **Ações sensíveis** (baixa manual de pagamento, cancelamento, reembolso, preço, exportação) pedem o código do autenticador. Tudo vai para a auditoria (`loja.*`).
+- **Papéis:** Proprietário e Admin têm tudo; o papel novo **Equipe da loja** não vê o Builder; o **Operador** só confirma retirada.
+- **Ligar ao banco:** aplicar `0024_loja.sql`, rodar `projetos/loja-bora/supabase/seed.sql` uma vez e incluir `loja` em Project Settings → API → Exposed schemas. `LOJA_PUBLIC_URL` (https da loja) mostra as fotos das peças.
+- **Desenvolvimento sem banco:** `LOJA_LOCAL_DIR=../projetos/loja-bora` faz o módulo ler e gravar os pedidos de teste da loja local (`.data/loja.json`). Não funciona em produção.
+
+## Road to Boston 2028 (módulo /boston)
+
+A gestão do Road to Boston mora aqui desde 23/11/2026. O site dos atletas (landing, Passport e a validação dos parceiros) continua em `projetos/road-to-boston`, publicado em boston2028.vercel.app.
+
+- **Banco:** schema `rtb`, no mesmo Supabase (zivjyy). O módulo usa uma conexão Postgres própria, `RTB_DATABASE_URL` (usuário `rtb_app` no pooler). Cada operação roda como o membro logado (`set local role authenticated` + claims), e o RLS do `rtb` vale sempre.
+- **Quem entra:** a permissão `boston.read` do OS (migration `0034_boston.sql`, liberada para owner e admin; **ainda não aplicada no banco**).
+- **O que cada um faz lá dentro:** os papéis do próprio projeto (`rtb.user_roles`: super_admin, technical_director, coach, commercial, membership_verifier, growth), em Road to Boston › Configurações › Papéis.
+  - O layout transforma esses papéis em marcas `rtb:<papel>`, que filtram o menu e as abas do celular (`any` em `components/shell/nav.ts`).
+  - Quem não tem o papel de uma tela vai para `/boston/sem-papel`.
+- **Código:**
+  - `app/(os)/boston` (17 telas, mais `v/[token]`, o QR do passaporte);
+  - `components/boston` e `lib/boston` (ações, domínio, e-mail, storage, `db.ts` e `auth/session.ts`).
+  - Foi copiado do site do Boston com os imports reescritos e as cores trocadas pelos tokens do OS. A regra de negócio é a do banco (funções `rtb.*`); o TypeScript só apresenta.
+- **Variáveis:** `RTB_DATABASE_URL`, `RTB_DATABASE_SSL`, `RTB_SITE_URL` (links dos e-mails aos atletas), `RTB_RESEND_API_KEY` e `RTB_RESEND_FROM_EMAIL`. Ver `.env.example`.
+- **Para publicar:**
+  1. Aplicar a `0034_boston.sql`.
+  2. Cadastrar as `RTB_*` na Vercel `bora-os`.
+  3. Dar o papel `super_admin` do `rtb` ao primeiro membro.
+  4. Publicar o OS e, depois, o site do Boston, que encaminha `/os/*` e `/v/*` para cá.
+
 ## Integração com as LPs
 
 Em `integracao-lp/`: o lado LP do contrato do Builder (ler conteúdo publicado, cache por etiqueta, revalidação assinada). Ver o README de lá.

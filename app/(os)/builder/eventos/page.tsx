@@ -18,7 +18,7 @@ export default async function AoVivo() {
     .filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lng));
   return (
     <div className="p-4 md:p-6">
-      <PageHead eyebrow="Builder · Ao vivo" title="O que está acontecendo na LP" desc="Satélite em tempo real: acessos, cadastros e localização. Clique no ponto ou na linha do tempo. Loop rebobina os últimos eventos." />
+      <PageHead eyebrow="Builder · Ao vivo" title="O que está acontecendo na LP" desc="Mapa operacional em tempo real. Arraste, dê zoom, clique no agrupamento para abrir, na trilha para ir ao ponto. Seguir só entra se você ligar." />
       <LiveDeck initial={events ?? []} cities={cities} />
     </div>
   );

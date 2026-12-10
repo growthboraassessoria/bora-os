@@ -20,8 +20,26 @@ export const PERMS = [
   "mcp.connections.manage",
   "mcp.calls.read",
   "operador.checkin",
+  "loja.dashboard.read",
+  "loja.orders.read",
+  "loja.orders.pii",
+  "loja.orders.manage",
+  "loja.pickup",
+  "loja.catalog.manage",
+  "loja.export",
+  "tri.dashboard.read",
+  "tri.leads.read",
+  "tri.leads.pii",
+  "tri.leads.manage",
+  "tri.area.manage",
+  "tri.support",
+  "proj.read",
+  "proj.edit",
+  "proj.config.edit",
+  "proj.deploys.read",
+  "boston.read",
 ] as const;
 
 export type Perm = (typeof PERMS)[number];
 
-export const MODULE_LABEL: Record<string, string> = { builder: "Builder", admin: "Admin", mcp: "MCP", operador: "Operador" };
+export const MODULE_LABEL: Record<string, string> = { builder: "Builder", admin: "Admin", mcp: "MCP", operador: "Operador", loja: "Loja", tri: "Triathlon", proj: "Projetos Bora", boston: "Road to Boston" };

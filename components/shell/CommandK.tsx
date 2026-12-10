@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, CornerDownLeft, Search } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { quickSearch, type QuickHit } from "./actions";
-import { MODULES } from "./nav";
+import { MODULES, itemAllowed } from "./nav";
 import { Avatar } from "../Avatar";
 import { boraId } from "@/lib/format";
 import { cx } from "../ui";
@@ -81,7 +81,7 @@ export function CommandK({ canPii, perms = [], compact = false }: { canPii: bool
 
   const pages = useMemo(() => {
     const all: PageHit[] = MODULES.flatMap((m) =>
-      m.items.filter((i) => !i.perm || has.has(i.perm)).map((i) => ({ href: i.href, label: i.label, module: m.label })),
+      m.items.filter((i) => itemAllowed(i, has)).map((i) => ({ href: i.href, label: i.label, module: m.label })),
     );
     const needle = q.trim().toLocaleLowerCase("pt-BR");
     if (!needle) return all.slice(0, 8);

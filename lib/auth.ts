@@ -45,13 +45,19 @@ export const getAuth = cache(async (): Promise<AuthState> => {
   if (!m || m.status !== "active") return { stage: "no-member", db };
   if (m.must_change_password) return { stage: "password", db, member: m };
 
+  const perms = new Set(c.perms ?? []);
+  // Só desenvolvimento (BOSTON_DEV_GRANT=1): libera o módulo Boston antes da 0034 existir no banco.
+  if (process.env.NODE_ENV !== "production" && process.env.BOSTON_DEV_GRANT === "1") {
+    perms.add("boston.read");
+  }
+
   const methods = (aal.currentAuthenticationMethods ?? []) as { method: string; timestamp: number }[];
   const totp = methods.filter((x) => typeof x === "object" && x.method === "totp").map((x) => x.timestamp);
   return {
     stage: "ok",
     db,
     member: m,
-    perms: new Set(c.perms ?? []),
+    perms,
     roles: c.roles ?? [],
     ufs: c.ufs ?? null,
     totpAt: totp.length ? Math.max(...totp) : null,
@@ -63,6 +69,11 @@ export function homePath(perms: Iterable<string>) {
   const s = perms instanceof Set ? perms : new Set(perms);
   if (s.has("builder.dashboard.read") || s.has("builder.leads.read")) return "/builder";
   if (s.has("operador.checkin")) return "/operador";
+  if (s.has("loja.dashboard.read")) return "/loja";
+  if (s.has("loja.pickup")) return "/loja/retirada";
+  if (s.has("tri.dashboard.read")) return "/triathlon";
+  if (s.has("proj.read")) return "/projetos";
+  if (s.has("boston.read")) return "/boston";
   return "/conta";
 }
 

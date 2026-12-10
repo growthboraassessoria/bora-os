@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import jsQR from "jsqr";
 import { X } from "lucide-react";
 
-export function Scanner({ onResult, onClose }: { onResult: (text: string) => void; onClose: () => void }) {
+export function Scanner({ onResult, onClose, title = "Ler carteirinha", hint = "Enquadra o QR da carteirinha no quadrado." }: { onResult: (text: string) => void; onClose: () => void; title?: string; hint?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -82,9 +82,9 @@ export function Scanner({ onResult, onClose }: { onResult: (text: string) => voi
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-black text-white" role="dialog" aria-modal="true" aria-label="Ler QR da carteirinha">
+    <div className="fixed inset-0 z-50 flex flex-col bg-black text-white" role="dialog" aria-modal="true" aria-label={title}>
       <div className="pt-safe flex items-center justify-between px-4 py-3">
-        <p className="text-[16px] font-semibold">Ler carteirinha</p>
+        <p className="text-[16px] font-semibold">{title}</p>
         <button type="button" onClick={onClose} className="press grid h-10 w-10 place-items-center rounded-full bg-white/10" aria-label="Fechar">
           <X size={18} />
         </button>
@@ -97,7 +97,7 @@ export function Scanner({ onResult, onClose }: { onResult: (text: string) => voi
         <canvas ref={canvasRef} className="hidden" />
       </div>
       <div className="pb-safe space-y-3 px-5 py-4 text-center">
-        <p className="text-[14px] text-white/70">{err ?? "Enquadra o QR da carteirinha no quadrado."}</p>
+        <p className="text-[14px] text-white/70">{err ?? hint}</p>
         <label className="press inline-flex h-12 items-center justify-center rounded-full bg-white/10 px-5 text-[15px]">
           Tirar foto
           <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) fromFile(f); }} />

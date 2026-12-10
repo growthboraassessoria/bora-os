@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ZoomLock } from "@/components/ZoomLock";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
@@ -33,7 +34,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = (await cookies()).get("bos_theme")?.value === "light" ? "light" : "dark";
   return (
     <html lang="pt-BR" data-theme={theme} className={`${geist.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <ZoomLock />
+        {children}
+      </body>
     </html>
   );
 }

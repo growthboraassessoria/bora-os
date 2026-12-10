@@ -1,0 +1,2063 @@
+{
+  "folders": [
+    {
+      "id": "d3d83258-2195-47d2-be52-3446c10b09f1",
+      "name": "ADM",
+      "sort": 10
+    },
+    {
+      "id": "f6b4596a-e961-48e5-82f4-a8b79e5a86aa",
+      "name": "Comercial",
+      "sort": 20
+    },
+    {
+      "id": "aa9cb872-db4f-4788-b6e1-21aaeb858263",
+      "name": "Marketing",
+      "sort": 30
+    },
+    {
+      "id": "0575c205-3c49-4db9-a1bf-3392a3d65238",
+      "name": "Tecnologia",
+      "sort": 40
+    }
+  ],
+  "projects": [
+    {
+      "id": "3afece26-b130-4b6c-bb40-2bc60417fb35",
+      "slug": "integracao-somma-bora",
+      "name": "Integração SOMMA-BORA",
+      "folderId": "d3d83258-2195-47d2-be52-3446c10b09f1",
+      "company": "BORA Brasil",
+      "status": "em_execucao",
+      "summary": "Migrar alunos, professores, planos, cadastro e benefícios da Assessoria SOMMA para a BORA em 2027.",
+      "objective": "Migrar alunos, professores, planos, cadastro e benefícios da Assessoria SOMMA para a BORA em 2027.",
+      "whereStopped": "Migração em andamento. Planos mensais SOMMA migram para a BORA em janeiro de 2027.",
+      "nextStep": "Definir com o Alex a próxima entrega.",
+      "people": "Alex Rodrigues · responsável",
+      "links": [],
+      "codePath": "projetos/bora-experience",
+      "vercelProject": null,
+      "siteUrl": null,
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.504Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "133e085a-28c8-4e8b-b41f-837d6b5b155d",
+      "slug": "bora-corporate-league-e-passport",
+      "name": "BORA Corporate League e Passport",
+      "folderId": "f6b4596a-e961-48e5-82f4-a8b79e5a86aa",
+      "company": "BORA Brasil",
+      "status": "proposta",
+      "summary": "Propostas de crescimento corporativo, comunidade e experiência nacional.",
+      "objective": "Propostas de crescimento corporativo, comunidade e experiência nacional.",
+      "whereStopped": "Proposta, ainda sem implementação confirmada.",
+      "nextStep": "Definir com o Alex a próxima entrega.",
+      "people": "Alex Rodrigues · responsável",
+      "links": [],
+      "codePath": null,
+      "vercelProject": null,
+      "siteUrl": null,
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.505Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "ced592dd-58f7-4611-803d-0c5158275f86",
+      "slug": "bora-powered-clubs",
+      "name": "BORA Powered Clubs",
+      "folderId": "f6b4596a-e961-48e5-82f4-a8b79e5a86aa",
+      "company": "BORA Brasil",
+      "status": "em_estruturacao",
+      "summary": "Modelo de integração de running clubs e assessorias à rede nacional.",
+      "objective": "Modelo de integração de running clubs e assessorias à rede nacional.",
+      "whereStopped": "Modelo em estruturação.",
+      "nextStep": "Definir com o Alex a próxima entrega.",
+      "people": "Alex Rodrigues · responsável",
+      "links": [],
+      "codePath": null,
+      "vercelProject": null,
+      "siteUrl": null,
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.506Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "slug": "bora-x-netshoes",
+      "name": "BORA × Netshoes",
+      "folderId": "f6b4596a-e961-48e5-82f4-a8b79e5a86aa",
+      "company": "BORA Brasil",
+      "status": "em_estruturacao",
+      "summary": "Apresentação comercial interativa da proposta conceitual NETSHOES RUN THE GAME (\"O corre virou jogo.\" · Play.",
+      "objective": "Apresentação comercial interativa da proposta conceitual NETSHOES RUN THE GAME (\"O corre virou jogo.\" · Play. Run. Unlock.): campanha de corrida gamificada de 21 dias para 2027, com a BORA na concepção, tecnologia, comunidade e operação e a Netshoes como possível patrocinadora principal. A apresentação é um app web com 18 telas em 5 atos, mini game funcional, XP, drops de produto e dashboard com dados fictícios.",
+      "whereStopped": "20/11/2026: versão 3, pitch comercial para a Netshoes. O Alex pediu algo mais explicativo, com exemplos, mais curto e direto.\n\nA apresentação caiu de 18 para 10 telas em 4 partes, sem divisórias, e a página ficou com cerca de 12,6 alturas de tela em vez de mais de 30:\n1. A proposta: abertura, proposta em 1 minuto, Hoje × Com o desafio.\n2. Na prática: como funciona em 4 passos, inscrição com equipe, registrar treino, 21 dias com ranking.\n3. Para a Netshoes: marca, venda e mídia, com a jornada do treino à compra; o que vamos medir.\n4. Próximos passos: POC de 6 semanas, o que a BORA entrega, o que precisamos da Netshoes e os próximos passos.\n\nCada tela tem um quadro \"Exemplo\" com a corredora fictícia Ana. Os números dela saem da regra de pontos; por exemplo, 6 km em 38 min com foto dá 118 pts.\n\nO painel de dados agora abre num botão. Typecheck, lint e build passam. O fluxo E2E completo passou sem erros no console, e as telas foram conferidas em desktop e celular.\n\nO roteiro tela a tela está em projetos/bora-netshoes/PITCH-ROTEIRO.md. A v2 está guardada em .tar.gz.\n\nPublicado em 20/11/2026: https://campanha-netshoes.vercel.app (projeto campanha-netshoes na Vercel, time bora-assessoria). O fluxo completo foi testado no endereço publicado, sem erros. Para publicar de novo: vercel deploy --prod --scope bora-assessoria, rodado da pasta do projeto.\n\nPOC refeita em 20/11/2026 (escolha do Alex): 6 semanas, sendo 2 de preparação, os 21 dias do desafio ao vivo com um grupo real da BORA e 1 de relatório. Já está publicada.",
+      "nextStep": "O Alex abre https://campanha-netshoes.vercel.app e confirma três coisas:\n1. o pedido à Netshoes na tela 02/10 (parceira principal + POC de 6 semanas);\n2. a lista \"Precisamos da Netshoes\";\n3. se a Ana é um bom fio condutor.\n\nDepois, ajustes finos de texto.",
+      "people": "Alex Rodrigues · responsável",
+      "links": [
+        {
+          "label": "Site publicado",
+          "url": "https://campanha-netshoes.vercel.app"
+        }
+      ],
+      "codePath": "projetos/bora-netshoes",
+      "vercelProject": "campanha-netshoes",
+      "siteUrl": "https://campanha-netshoes.vercel.app",
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.506Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "slug": "e-commerce-bora",
+      "name": "E-commerce BORA",
+      "folderId": "f6b4596a-e961-48e5-82f4-a8b79e5a86aa",
+      "company": "BORA Brasil",
+      "status": "em_execucao",
+      "summary": "Estoque, redução de rupturas, novas coleções, vestuário casual e crescimento B2C.",
+      "objective": "Estoque, redução de rupturas, novas coleções, vestuário casual e crescimento B2C.",
+      "whereStopped": "Em 19/11/2026 o ARES construiu a BORA Store em BORA-ASSESSORIA/projetos/loja-bora/ (Next.js 16 + three.js + Supabase + Mercado Pago). Rodando localmente em http://localhost:3500, no modo local (sem credenciais, pagamento simulado). Páginas: home com hero 3D, experiência 3D com rolagem, categorias com filtros, produto, página de vendas do Kit letz BORA, sacola (gaveta e página), checkout em uma página, pagamento simulado, obrigado e cinco políticas. Compra de ponta a ponta testada (cupom, desconto Pix, frete grátis, baixa de estoque, link do pedido assinado). SQL do Supabase testado num Postgres embutido. Nada publicado, nenhum banco criado.\n\nAinda em 19/11: entrou a pré-venda VOLTA 18K · Edição Pampulha em /volta-18k (hero 3D escuro com o circuito de 18K, grade por tamanho, como funciona, FAQ), com as duas peças da coleção que o Alex mandou (renders em Desktop/Coleção Bora Assessoria v1): Camiseta LET",
+      "nextStep": "Alex incluir loja em Supabase → Project Settings → API → Exposed schemas (projeto zivjyyapvbbaxkegzqys). Depois: publicar a borausar de novo (vercel deploy --prod --scope bora-assessoria), testar uma compra caindo no banco, e combinar com a sessão do Triathlon a publicação do BORA OS com o módulo Loja (pasta com mudanças de várias sessões; migration de segurança 20261030122606 ainda não está no banco).",
+      "people": "Alex Rodrigues · responsável",
+      "links": [
+        {
+          "label": "Site publicado",
+          "url": "https://borausar.vercel.app"
+        },
+        {
+          "label": "Local",
+          "url": "http://localhost:3500"
+        }
+      ],
+      "codePath": "projetos/loja-bora",
+      "vercelProject": "borausar",
+      "siteUrl": "https://borausar.vercel.app",
+      "configSchema": null,
+      "metrics": "loja",
+      "updatedAt": "2026-11-20T11:00:39.507Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "c2984f3e-859b-478e-aa38-a1a19b2cb215",
+      "slug": "expansao-bora-nacional",
+      "name": "Expansão BORA Nacional",
+      "folderId": "f6b4596a-e961-48e5-82f4-a8b79e5a86aa",
+      "company": "BORA Brasil",
+      "status": "em_execucao",
+      "summary": "Estratégia de crescimento, aquisição de alunos e entrada em novas cidades.",
+      "objective": "Estratégia de crescimento, aquisição de alunos e entrada em novas cidades.",
+      "whereStopped": "Reunião estratégica de 03/11/2026 confirmou trabalhos em aquisição, fluxo por cidade, associação digital, integração de assessorias e vestuário.",
+      "nextStep": "Preparar o BORA All Hands de 16/11.",
+      "people": "Alex Rodrigues · responsável",
+      "links": [
+        {
+          "label": "Site publicado",
+          "url": "https://cpn.boraassessoria.com"
+        }
+      ],
+      "codePath": "projetos/lp-vamos-em-frente",
+      "vercelProject": "lp-bora-campanha-nacional",
+      "siteUrl": "https://cpn.boraassessoria.com",
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.507Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "slug": "bora-triathlon-70-3-brasilia",
+      "name": "BORA Triathlon 70.3 Brasília",
+      "folderId": "aa9cb872-db4f-4788-b6e1-21aaeb858263",
+      "company": "BORA Brasil",
+      "status": "em_execucao",
+      "summary": "Experiência web de aquisição de atletas do BORA Triathlon Brasília, ligada à preparação para o IRONMAN 70.3 Brasília (18/04/2027) e ao lançamento na Black Friday (27/11/2026), com o diagnóstico \"Meu Plano 113\" como coração comercial.",
+      "objective": "Experiência web de aquisição de atletas do BORA Triathlon Brasília, ligada à preparação para o IRONMAN 70.3 Brasília (18/04/2027) e ao lançamento na Black Friday (27/11/2026), com o diagnóstico \"Meu Plano 113\" como coração comercial. Fica no ar depois da Black Friday como captação permanente.",
+      "whereStopped": "20/11/2026 15:30: no ar em https://borade70ponto3.vercel.app a versão mobile como app iOS (sem zoom, barra de abas, carrosséis, instalável na Tela de Início) e os planos com valores oficiais (aprovados pelo Alex). Abertura em collab, mapas (aguardando rotas), página da prova, área do atleta. Banco ainda não ligado: diagnóstico e área em \"abre em breve\"; por isso o pedido de proposta dos planos também leva ao \"abre em breve\". 52 testes passando.",
+      "nextStep": "Alex revisar localmente (http://localhost:3520/triathlon/brasilia) a hero em collab com o vídeo e o espaçamento novo, enviar as rotas (natacao/ciclismo/corrida .gpx ou .kml em projetos/bora-triathlon/public/media/rotas) e autorizar o novo deploy. Depois: Ligar o banco: o Alex loga a CLI do Supabase na conta da BORA (ou autoriza aplicar pelo SQL Editor) para aplicar, pelo BORA OS, NNNN_tri_brasilia.sql, NNNN_tri_area.sql e NNNN_os_triathlon.sql com os próximos números livres; expor o schema tri; cadastrar SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no projeto borade70ponto3 e redeployar (vercel deploy --prod --scope bora-assessoria na pasta do projeto).",
+      "people": "Gabriel de Lima · treinador de triathlon BORA Brasília · Lucas Resende · coordenação técnica · Alex Rodrigues · growth",
+      "links": [
+        {
+          "label": "Site publicado",
+          "url": "https://borade70ponto3.vercel.app"
+        }
+      ],
+      "codePath": "projetos/bora-triathlon",
+      "vercelProject": "borade70ponto3",
+      "siteUrl": "https://borade70ponto3.vercel.app",
+      "configSchema": "bora-triathlon",
+      "metrics": "triathlon",
+      "updatedAt": "2026-11-20T11:00:39.508Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "5bad9225-241e-4618-8455-281c0d7587bf",
+      "slug": "bora-digital-membership",
+      "name": "BORA Digital Membership",
+      "folderId": "0575c205-3c49-4db9-a1bf-3392a3d65238",
+      "company": "BORA Brasil",
+      "status": "em_estruturacao",
+      "summary": "Identidade digital de associados, benefícios nacionais e acesso a pontos de apoio.",
+      "objective": "Identidade digital de associados, benefícios nacionais e acesso a pontos de apoio.",
+      "whereStopped": "Tema confirmado na reunião estratégica de 03/11/2026.",
+      "nextStep": "Definir com o Alex a próxima entrega.",
+      "people": "Alex Rodrigues · responsável",
+      "links": [],
+      "codePath": null,
+      "vercelProject": null,
+      "siteUrl": null,
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.509Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "771bb271-e56f-4b30-aed9-052cc2899d67",
+      "slug": "bora-expansion-os",
+      "name": "BORA Expansion OS",
+      "folderId": "0575c205-3c49-4db9-a1bf-3392a3d65238",
+      "company": "BORA Brasil",
+      "status": "proposta",
+      "summary": "Plataforma e processos de integração, acompanhamento e crescimento das unidades.",
+      "objective": "Plataforma e processos de integração, acompanhamento e crescimento das unidades.",
+      "whereStopped": "Proposta em estruturação.",
+      "nextStep": "Definir com o Alex a próxima entrega.",
+      "people": "Alex Rodrigues · responsável",
+      "links": [],
+      "codePath": null,
+      "vercelProject": null,
+      "siteUrl": null,
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.509Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "f964d1c6-8aee-49c7-a81b-2e1f878e57ce",
+      "slug": "runz",
+      "name": "RUNZ",
+      "folderId": "0575c205-3c49-4db9-a1bf-3392a3d65238",
+      "company": "BORA Brasil",
+      "status": "em_validacao",
+      "summary": "Produto digital de corrida por assinatura.",
+      "objective": "Produto digital de corrida por assinatura. Meta discutida: 10 mil assinaturas em seis meses, com distribuição por comunidades, eventos, canais digitais e parcerias.",
+      "whereStopped": "Fase de validação de MVP, modelo de assinatura e aquisição.",
+      "nextStep": "Definir com o Alex a próxima entrega.",
+      "people": "Alex Rodrigues · responsável",
+      "links": [],
+      "codePath": null,
+      "vercelProject": null,
+      "siteUrl": null,
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.510Z",
+      "updatedBy": "Importação do Vault"
+    },
+    {
+      "id": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "slug": "projetos-bora",
+      "name": "Projetos Bora",
+      "folderId": "0575c205-3c49-4db9-a1bf-3392a3d65238",
+      "company": "BORA Brasil",
+      "status": "em_execucao",
+      "summary": "Módulo do BORA OS para gerir todos os projetos da BORA num lugar só: pastas por área, ficha de cada projeto (onde parou, próximo passo, pendências, decisões, marcos), configurações dos sites (preços, oferta, cupom, links), números e…",
+      "objective": "Módulo do BORA OS para gerir todos os projetos da BORA num lugar só: pastas por área, ficha de cada projeto (onde parou, próximo passo, pendências, decisões, marcos), configurações dos sites (preços, oferta, cupom, links), números e publicações na Vercel.",
+      "whereStopped": "20/11/2026 07:45: módulo pronto e testado em modo local no BORA OS (lista de pastas e projetos, ficha com quatro abas, configurações do site do Triathlon com versão e histórico, números do Triathlon e da Loja, deploys e variáveis da Vercel). 10 projetos da BORA importados do Vault. O site do Triathlon passou a ler comercial, links e treinador do OS, com o código como reserva. Nada aplicado no banco nem publicado.",
+      "nextStep": "1) Alex recoloca \"loja\" em Project Settings → API → Exposed schemas do zivjyyapvbbaxkegzqys (saiu por engano num config push do ARES). 2) Alex decide se o ARES aplica no banco, numerados a partir de 0025 (db query -f em transação + migration repair, nunca db push), NNNN_projetos.sql e os três do Triathlon. 3) Alex expõe \"projetos\" (e \"tri\") pelo painel. 4) Combinar com a sessão da Loja e decidir sobre a migration de segurança 20261030122606 antes de publicar o bora-os. Roteiro completo em BORA OS/docs/projetos-bora.md.",
+      "people": "Alex Rodrigues · decide e usa · ARES · constrói",
+      "links": [
+        {
+          "label": "OS no ar",
+          "url": "https://id.boraassessoria.com"
+        }
+      ],
+      "codePath": null,
+      "vercelProject": null,
+      "siteUrl": null,
+      "configSchema": null,
+      "metrics": null,
+      "updatedAt": "2026-11-20T11:00:39.510Z",
+      "updatedBy": "Importação do Vault"
+    }
+  ],
+  "items": [
+    {
+      "kind": "pendencia",
+      "text": "Prazo: janeiro de 2027",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "95d75794-57d9-4728-9f1a-dac84c7cd1ec",
+      "projectId": "3afece26-b130-4b6c-bb40-2bc60417fb35",
+      "createdAt": "2026-11-20T10:23:16.985Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto cadastrado no Vault.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-11",
+      "done": true,
+      "id": "44f950f9-5449-4b2f-8be8-67d626444e15",
+      "projectId": "3afece26-b130-4b6c-bb40-2bc60417fb35",
+      "createdAt": "2026-11-20T10:23:16.985Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Nenhuma registrada.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "f415d882-18c8-4d3f-9e80-9d7f428961eb",
+      "projectId": "133e085a-28c8-4e8b-b41f-837d6b5b155d",
+      "createdAt": "2026-11-20T10:23:16.986Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto cadastrado no Vault.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-11",
+      "done": true,
+      "id": "7a20add2-52ad-4a60-ac8e-f627d4e3dc9a",
+      "projectId": "133e085a-28c8-4e8b-b41f-837d6b5b155d",
+      "createdAt": "2026-11-20T10:23:16.986Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Nenhuma registrada.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "86432967-450f-4914-823b-721f54196043",
+      "projectId": "ced592dd-58f7-4611-803d-0c5158275f86",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto cadastrado no Vault.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-11",
+      "done": true,
+      "id": "1cefdfb5-b03e-4d12-8035-62606cff4226",
+      "projectId": "ced592dd-58f7-4611-803d-0c5158275f86",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Revisão do Alex no pitch v3 (10 telas).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "d60734b6-f4e5-45bc-a955-813e84143598",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Confirmar o que pedimos à Netshoes (tela 02 e tela 10).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "a4e89199-ad33-442c-88b2-e317c028ff3b",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Confirmar o nome da campanha (Netshoes Run Challenge) e a regra de pontos (10/km, 1/min, +20 com foto, teto de 250).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "9bd4dadc-5346-4eda-ae89-6b34f50b2c52",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Indicadores reais de mercado para os espaços da tela 02 (hoje mostram \"a confirmar · fonte\").",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "d3297350-03ec-416f-93ed-7f647e0d3f80",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Proposta financeira: src/data/business.ts (financialProposal = null mostra \"A definir após Discovery\").",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "7e4bd81a-289e-4599-8030-bc6d3f6faec3",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Confirmar o direito de uso das fotos da BORA nesta proposta (são do acervo próprio, sem marcas de terceiros).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "9d461917-b102-4af7-b573-af14f6337e94",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Publicado sem Git: se quiser histórico de versões, criar um repositório e conectar à Vercel.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "09c0adc6-2e3f-4377-845f-421389da4972",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto criado e apresentação funcional entregue localmente",
+      "why": null,
+      "who": null,
+      "date": "2026-11-19",
+      "done": true,
+      "id": "356f26d8-ff04-4ee6-afcd-1ba35758d431",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "marco",
+      "text": "v2 \"desafio\" (estilo GymRats, escuro sóbrio, Registrar treino) entregue localmente",
+      "why": null,
+      "who": null,
+      "date": "2026-11-19",
+      "done": true,
+      "id": "88b74ded-9528-4118-a356-a2c98d5aeea5",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "marco",
+      "text": "v3 pitch de 10 telas com exemplos da Ana entregue localmente",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": true,
+      "id": "f1cdb711-4251-4f71-9396-69cc6f520410",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Publicado em https://campanha-netshoes.vercel.app",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": true,
+      "id": "a0a57b93-bb57-4505-a053-f7f1de06c033",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Código em BORA-ASSESSORIA/projetos/bora-netshoes, app Next.js separado",
+      "why": "Pedido do Alex: pasta própria dentro do projeto BORA; segue o padrão projetos/<nome>/",
+      "who": "Alex / ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "b688429d-f54f-4759-a164-b49aae859d42",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Logo da Netshoes = arquivo roxo logo-netshoes-roxa.webp (roxo #7F00FF), copiado para o projeto",
+      "why": "O Alex indicou o logo roxo; arquivo local evita depender de link externo na reunião",
+      "who": "Alex",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "11408cf6-adfa-4fb9-bcec-c5b4ef26fa1b",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Marcas e produtos de fabricantes são fictícios (VELOX, STRIDA, NUVO, KORA, PULSE LAB), desenhados em vetor",
+      "why": "Não afirmar participação de marcas reais sem aprovação e não depender de fotos de terceiros",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "bfd19f7a-3413-446d-879b-e9c03fd7a876",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Fotos reais da BORA (comunidade e provas), sem as que mostram marca de terceiros",
+      "why": "Imagem própria da BORA, sem risco de direito de uso de outras marcas",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "80aa3a2f-3c4e-4fd7-9074-015554adb445",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Sem backend: estado da demonstração só no navegador (localStorage)",
+      "why": "Briefing pede funcionar sem serviços externos e sem coletar dados pessoais",
+      "who": "Briefing",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "7899b0a1-dac0-41c2-bdfd-44184e081743",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Versão 2: de \"jogo\" para \"desafio\", no estilo GymRats. A campanha vira Netshoes Run Challenge, com a assinatura \"Toda corrida conta.\"",
+      "why": "O Alex achou a v1 juvenil e pediu algo mais profissional, com foco em desafio",
+      "who": "Alex",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "5c43db46-7df3-4ad0-a8d5-da57230f9826",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Tela 08: o minigame Sneaker Rush sai e entra Registrar treino (check-in com km, tempo e foto opcional); regra de pontos de 10/km, 1/min, +20 com foto, teto de 250",
+      "why": "Escolha do Alex: o check-in é a mecânica central de um app de desafio; o teto premia constância, não só volume",
+      "who": "Alex / ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "6fb26391-f9a9-48eb-bba4-cb00ba3d2155",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Visual escuro sóbrio: grafite, Inter em todos os textos, roxo da Netshoes como único destaque; sem neon, HUD, scanlines ou glow",
+      "why": "Escolha do Alex entre escuro sóbrio e claro editorial",
+      "who": "Alex",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "ad35273f-02fc-4f8d-8310-ac29fe4d38b1",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Vocabulário: XP → pontos, ROOKIE→LEGEND → faixas Base→Elite, missões → metas, drop → meta coletiva, equipes Pace/Distância/Coletivo/Rotas",
+      "why": "Tirar o tom de videogame e falar como clube de corrida e relatório",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "174f6dad-5150-432c-8112-7b43b88f55be",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "A v1 ficou guardada em projetos/bora-netshoes-v1-gamer-2026-11-19.tar.gz",
+      "why": "Poder voltar ou comparar",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "a05a3db7-d412-4f3e-8258-4462ad4645dd",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Versão 3: o material é tratado como pitch comercial para a Netshoes. Cai de 18 para 10 telas em 4 partes (A proposta, Na prática, Para a Netshoes, Próximos passos) e as divisórias entre atos saem",
+      "why": "O Alex pediu algo mais explicativo, com exemplos, mais curto e direto sobre o que queremos fazer, e disse que é um pitch para a Netshoes",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "f23f6c0f-8c28-45f4-9b06-16b1ad36665f",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Personagem fictícia Ana como fio condutor, com um quadro \"Exemplo\" por tela; os números dela saem da mesma regra de pontos do desafio",
+      "why": "Exemplos concretos explicam mais rápido do que conceitos; ficam coerentes se a regra mudar",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "5f7e1a0a-0eac-4ea2-90e4-d90bce621148",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Tela 02 \"A proposta em 1 minuto\" diz o quê, para quem, como, o que a Netshoes ganha e o que pedimos (parceira principal + POC de 6 semanas)",
+      "why": "O executivo precisa entender a proposta e o pedido logo no começo",
+      "who": "ARES (a confirmar com o Alex)",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "e06fe83b-bb3d-45cd-87b3-3ef66311d7a2",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Recompensa coletiva sem promessa de desconto (\"formato a negociar\") e painel de dados fechado num botão",
+      "why": "Briefing proíbe prometer desconto; o painel é detalhe e alongava o pitch",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "acd75bc9-5165-49c6-8d87-622fce94617c",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "v2 (18 telas) guardada em projetos/bora-netshoes-v2-desafio-18telas-2026-11-20.tar.gz",
+      "why": "Poder voltar ou comparar",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "2f0b71b3-e53a-4769-9374-eca7d2ef129f",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Publicado na Vercel: projeto campanha-netshoes (time bora-assessoria), endereço https://campanha-netshoes.vercel.app, deploy direto da pasta (sem Git)",
+      "why": "Pedido do Alex, com o nome do projeto escolhido por ele",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "45b817c0-bcd2-43c9-b879-01d6429a0666",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "POC continua com 6 semanas, mas agora inclui o desafio real: semanas 1-2 de preparação (KPIs, produto enxuto a partir da demonstração, grupo da BORA), semanas 3-5 com os 21 dias ao vivo e semana 6 de relatório. O Piloto vira a 2ª edição, maior, com marcas parceiras",
+      "why": "A versão anterior só construía o produto e não gerava resultado para a Netshoes; prazo curto vende melhor que 3 meses. Escolha do Alex",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "aef458b1-26d6-469b-b85c-e55213182de8",
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "createdAt": "2026-11-20T10:23:16.987Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Google Maps: ao publicar, liberar o domínio da loja nas restrições da chave (a mesma do BORA OS) no Google Cloud e cadastrar NEXT_PUBLIC_GOOGLE_MAPS_API_KEY na Vercel da loja.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "0c677382-63bf-45c5-8036-fe339c8e3de2",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "CMS no BORA OS: registrar o site bora-store no Builder (campos de lib/cms-schema.ts). O módulo Loja já existe (sem commit; as alterações antigas de outra sessão no OS continuam intocadas).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "fdd32289-912d-4d44-a75e-cde441861beb",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Balcão: troca de tamanho na hora ainda é por nota + ajuste de estoque; dá para virar um botão \"Trocar tamanho\".",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "7eefb7a0-1ec9-40b2-bf7b-d20da15fa007",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "E-mail de confirmação com o ID e o QR (a loja ainda não envia e-mail).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "1ceb537c-68e7-4d6d-948e-37c91f7ea56c",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Data da prova (retirada) e fim da pré-venda: lib/presale.ts ou, depois, no OS.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "d486ddbb-aa5b-437b-b9b2-a1c1c908ad58",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Pré-venda: data de envio do lote e data de encerramento (em lib/presale.ts; sem elas a página não promete data nem mostra contagem).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "ad51254c-427e-4fc2-965a-0968846317aa",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Pré-venda: confirmar o nome (sugestão do ARES: VOLTA 18K, para não parecer produto oficial da prova) e os preços (R$ 129 camiseta, R$ 119 cropped, provisórios).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "54a0b24b-97f7-4c1f-b3a1-24845df26e81",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Ícone da sacola: confirmar se fica nas cores da marca ou nas cores originais (verde-escuro e amarelo).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "d5314e96-5371-4574-80cb-7693fa7fbf24",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Preços, estoques, medidas e tabela de frete são provisórios (lib/catalog-seed.ts, lib/shipping.ts).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "b4b13aaa-b4d5-4ab6-adb9-f7467c4a211a",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Dados da empresa preenchidos em 20/11 (Bora Assessoria LTDA, CNPJ 54.366.041/0001-25, comercial@boraassessoria.com, WhatsApp (31) 98413-3066, @bora.assessoria). Falta confirmar o endereço (Av. Luiz Paulo Franco, 500, usado nos termos) e o horário de atendimento (seg. a sex., 9h às 18h, usado nas políticas).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "1a2f0d10-0f2e-4a16-894d-66398295f5e8",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Políticas (lib/policies.tsx) são minutas: revisão jurídica.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "5766ecf9-f3d0-4b1f-8b2a-5ad08ebda56c",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Confirmar se o contrato com a adidas permite vender vestuário próprio.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "b6ac4a62-11f0-4a85-99dd-4a30819a552b",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "CLI do Supabase está logada na conta do SOMMA: trocar para a conta da BORA antes de criar o banco.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "5a808f54-5f42-45f4-bdb4-6ca524650bb8",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Entrega Adidas: 15/11/2026 · Growth B2C formal: janeiro de 2027.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "0fee0199-42de-4085-9e04-6d5420c15a7a",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto cadastrado no Vault.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-11",
+      "done": true,
+      "id": "9dde6434-ebd9-4416-9820-115155a54662",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "marco",
+      "text": "BORA Store construída e testada localmente (ARES).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-19",
+      "done": true,
+      "id": "b2447bba-5689-4d29-9ba4-dbc6dd53e427",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Módulo Loja no BORA OS (pedidos, pagamentos, retirada, estoque, cupons) pronto e testado localmente (ARES).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-19",
+      "done": true,
+      "id": "6291b1aa-e81f-4326-9f00-d6ee8d5acae5",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Loja própria em Next.js + Supabase (schema loja), no padrão da LP",
+      "why": "Mesma stack, fonte e assets da LP; schema isolado permite usar banco novo ou o da LP sem misturar tabelas",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "a19faf06-8c53-4cf9-b8bf-0990ff2dff6f",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Mercado Pago Checkout Pro como meio de pagamento, com modo simulado sem token",
+      "why": "Pix, cartão e boleto num só contrato no Brasil; a BORA não toca dados de cartão",
+      "who": "ARES (confirmar com Alex)",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "a01d5a35-a9ee-4c0b-b0fd-7805e2fc0a8a",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Estoque reservado no checkout e devolvido se o pagamento não vier (Pix/cartão 60 min, boleto 72 h)",
+      "why": "Evita vender peça que não existe e não prende estoque de quem desistiu",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "d9f6d528-acb5-4b4e-8400-70b3461522da",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Página branca, preto na tipografia e verde como sinal; 3D em fundo claro",
+      "why": "Segue a direção visual pedida para a LP",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "1f3ed01f-a625-40bf-a137-f8097aa5224e",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Pré-venda com o nome VOLTA 18K · Edição Pampulha, com aviso de que não é produto oficial",
+      "why": "O nome completo da prova é de terceiros; usar na peça pode parecer oficial ou gerar problema de marca",
+      "who": "ARES (sugestão; Alex decide)",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "d40a6a68-b8fc-4c6c-8f51-bc562fc4f3b6",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Retirada grátis em BH na pré-venda (CEP de MG)",
+      "why": "Público da prova é de BH; tira o frete do caminho da compra",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "fa82d468-d9d6-4331-99e2-75cd75891251",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Ícone da sacola: mochila enviada pelo Alex, recolorida em preto e verde neon",
+      "why": "Manter o verde como único sinal da marca",
+      "who": "ARES (confirmar com Alex)",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "951f7a98-b680-4345-9e37-0a233beccd33",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Só retirada no evento, sem envio; só Pix e cartão (Visa, Mastercard, Amex, Elo)",
+      "why": "Pedido do Alex: venda e entrega no local do evento; bandeiras enviadas por ele",
+      "who": "Alex",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "c5c3f7c0-cef4-4e4a-8fe7-6494d4151332",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Produtos fora da coleção ficam ocultos (draft), não apagados",
+      "why": "Voltam com uma linha, se a BORA quiser vender de novo",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "71164e83-9e5b-4a8b-b288-433ad3a5587a",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "CMS da pré-venda pelo Builder que já existe no BORA OS (site bora-store), não um CMS novo",
+      "why": "Mesmo contrato da LP (getText, cache por etiqueta, revalidação assinada); time edita num lugar só",
+      "who": "ARES (confirmar com Alex)",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "ec63fc06-211f-448b-b3ad-f203708a1bbb",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Painel da loja como módulo /loja do BORA OS, no mesmo banco (schema loja), migration 0024 no OS",
+      "why": "Pedido do Alex; o OS já tem login com 2º fator, papéis, auditoria e leitor de QR; o OS é o dono das migrations do banco",
+      "who": "Alex (pedido) / ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "1ab4de68-bdc2-45e2-86f1-2f52af242961",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "ID do pedido BR- + 6 caracteres sem 0/O/1/I, gerado no banco",
+      "why": "Fácil de ditar e digitar no balcão; não é segredo (o link do passe tem token assinado)",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "3ccd089a-22e2-48e7-83a5-75062cd55cc0",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Retirada = status delivered; histórico em loja.order_events",
+      "why": "Reaproveita o status que já existia; cada ação fica com quem e quando",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "d6a77414-b34e-4826-a6be-811bc1f0c31b",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "CPF/e-mail/telefone mascarados no OS; revelar exige loja.orders.pii e vai para a auditoria; busca por CPF só com os 11 dígitos",
+      "why": "Mesmo cuidado do Builder com dados pessoais; o balcão precisa achar pelo documento sem ver o CPF inteiro",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "209355bb-f454-49fb-9cc0-2f73d438ba17",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Baixa manual, cancelamento, reembolso, preço e exportação pedem o código do autenticador",
+      "why": "São ações de dinheiro ou de dados pessoais",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "4fc85a6f-90a6-4a15-991d-7ddcba4e200b",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Retirada por terceiro indicada no checkout (nome, CPF e celular); CPF de quem retira não pode ser o do comprador; troca depois só falando com a loja",
+      "why": "Pedido do Alex; no balcão a equipe confere o documento de quem foi indicado",
+      "who": "Alex (pedido) / ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "f0130ce4-238b-46a4-9999-b09a4bc307ca",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Publicar como vitrine (compra fechada, WhatsApp) no projeto Vercel borausar até ligar Supabase e Mercado Pago",
+      "why": "Escolha do Alex; sem banco a Vercel não grava pedidos e sem Mercado Pago o pagamento seria de mentira",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "7a6751cd-0359-40b0-b01a-ceb09028f1c2",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Não usar código da Shopify; aproveitar os padrões (coleção, produto, gaveta, checkout em etapas, obrigado, políticas)",
+      "why": "O GitHub da Shopify traz ferramentas para lojas Shopify (Hydrogen, Liquid, CLI) ou libs soltas; nada disso roda sem a plataforma deles",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "ea43502a-92f6-41d8-b57d-45ca92910c83",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:23:16.988Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Reunião geral: 16/11/2026",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "801d3b91-2364-4173-8053-852e8777ab4c",
+      "projectId": "c2984f3e-859b-478e-aa38-a1a19b2cb215",
+      "createdAt": "2026-11-20T10:23:16.989Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto cadastrado no Vault.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-11",
+      "done": true,
+      "id": "57b8257d-d481-48e4-bbbf-1f176b3f28e3",
+      "projectId": "c2984f3e-859b-478e-aa38-a1a19b2cb215",
+      "createdAt": "2026-11-20T10:23:16.989Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Hero \"BORA × IRONMAN 70.3\" sugere parceria oficial: confirmar autorização de uso da marca e do teaser antes de publicar.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "899de004-8add-4bd8-af33-5a68ef1df4dc",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Teaser só existe em 640×360: pedir versão 1080p para a hero.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "01e81e75-0fab-4be8-a1e2-1b21b46e362a",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Google Maps: liberar borade70ponto3.vercel.app (e o domínio final) nas restrições da chave.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "8d8d8471-cd78-4a6a-ad82-463975fe3d8a",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Logo IRONMAN em uso informativo com aviso de marca: confirmar com o jurídico (o briefing pedia não sugerir parceria).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "cd8c34e7-72d6-4edc-98cc-a30bc05c2494",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Programação 2027 da prova ainda não publicada (a da página é da edição 2026, marcada como referência).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "963413fb-1a84-445b-966a-0adaaef907be",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "BORA OS: módulo Triathlon só local; o OS tem 41 alterações sem commit de outras sessões, publicar junto com elas.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "0bdf8bf6-e6bd-4fd2-8503-f06849a9916c",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Comercial: (preços e benefícios aprovados em 20/11) desconto e prazo da Black Friday, regra do Pix, código e regras do cupom do Gabriel (soma ou não com a Black Friday).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "3c0326a1-b37f-49b6-8f71-a3ee724e5608",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Gabriel: foto oficial 4:5, vídeo de apresentação, confirmar bio (\"7 provas 70.3\").",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "c6512d37-3b04-4368-b363-76319b159d18",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Mídia: vídeo do hero e fotos de natação, ciclismo e corrida de triathlon em Brasília; direito de uso das 4 fotos da comunidade.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "9dc2c941-7b75-4444-aced-88631b69b02f",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Jurídico: aviso de privacidade e termos desta campanha.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "7867cf07-cc77-48a8-b038-ce8c491c6806",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Técnico: aplicar NNNN_tri_brasilia.sql pelo BORA OS com o próximo número livre (0024 é da Loja), variáveis na Vercel (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, TRI_SESSION_SECRET, NEXT_PUBLIC_SITE_URL), domínio, provedor de pagamento e webhook, WhatsApp da equipe, IDs GA4/Meta.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "2c62bd75-36ec-492c-9556-9e7c306cbc2b",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Licença web da fonte Altone (pendência antiga da marca).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "404981bf-c41e-4837-bf5c-2c1e038786f2",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Área do atleta: API do Runy (documentação, autenticação, identificação do atleta), parceiros reais e condições dos benefícios (hoje são exemplos fictícios), Resend com remetente da BORA, senha do painel em produção, aplicar NNNN_tri_area.sql.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "012d7345-2cd4-4e75-afca-66d87367f3c5",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "marco",
+      "text": "auditoria e decisão de arquitetura",
+      "why": null,
+      "who": null,
+      "date": "2026-11-19",
+      "done": true,
+      "id": "dbd83717-e4e9-4754-9955-93aba010c304",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "marco",
+      "text": "experiência completa local, 34 testes passando",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": true,
+      "id": "3e34a2ff-7790-4b9b-b21c-50a9da1874ac",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "marco",
+      "text": "área do atleta (perfil, progresso, benefícios, painel), 49 testes passando",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": true,
+      "id": "ece8e75e-df23-4d22-a43e-b91eeba19fa5",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "marco",
+      "text": "deploy em borade70ponto3.vercel.app (sem banco), página da prova, módulo no BORA OS local",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": true,
+      "id": "848f7306-7dfa-48f4-82af-a3ad6cc5642f",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Projeto novo em projetos/bora-triathlon, fora da LP da campanha nacional",
+      "why": "A LP está em produção com git e outra sessão publica por ela; a experiência tem outro público e outro funil",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "5abb8777-3d5b-47b1-ae74-94aa80c3f206",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Gravação via adaptador tipado do BORA OS + migration proposta no schema tri do mesmo banco (não aplicada)",
+      "why": "A API do OS só lê; a tabela leads exige CEP e cidade da campanha; o OS é dono das migrations",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "9b8bb323-df2e-4090-8916-ffbe4d7d50dd",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Verde #CEFF00 (manual) no lugar do #C8FF00 do briefing; fundo escuro",
+      "why": "O briefing manda priorizar os tokens oficiais e pede paleta escura",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "9878d444-80b5-488a-8514-de0a8b1fb3f4",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Preços da tabela de referência só como rascunho fora de produção; página pública pede proposta",
+      "why": "O briefing diz que os valores não estão confirmados para o 70.3",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "ad2188d1-4999-4704-bf4b-233af7796c23",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "BORA ID confirmado só quando e-mail E telefone batem no mesmo cadastro; um só = \"possível\", sem revelar ao visitante",
+      "why": "Evita expor quem tem cadastro na BORA a partir de um e-mail",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "1d85c9f8-656e-4f76-a6c5-e48c81f30b2d",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Capacidade de 50 atletas do Gabriel e \"Crazy do Cerrado\" ficam só internos (atribuição)",
+      "why": "Briefing proíbe escassez inventada e menção negativa a outras equipes",
+      "who": "ARES",
+      "date": "2026-11-19",
+      "done": true,
+      "id": "0a44c542-7a42-459d-b7e3-d648b80f5f12",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Migration renomeada para NNNN_tri_brasilia.sql",
+      "why": "A 0024 já foi usada pela BORA Store no BORA OS",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "a862114e-dfbd-4f48-a8ec-7d2be3e93203",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Área do atleta no modelo do Ultra Pass: código no e-mail, benefícios com estoque, limite, código e janela; painel próprio",
+      "why": "O Alex pediu como referência o michelob/meu-perfil da SOMMA",
+      "who": "Alex / ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "9320d5e2-c5a8-4073-955b-1188524faa31",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Treinos registrados à mão enquanto o Runy não tem API; mesma tabela recebe os do Runy (source e external_id)",
+      "why": "Mostrar progresso já, sem retrabalho quando a integração chegar",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "59cb3c69-80b4-4f6a-b49a-e62482e37973",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Benefício pode ser \"só alunos\" (pagamento confirmado) ou \"todos\"; padrão: só alunos",
+      "why": "Benefícios são do projeto; quem ainda está conhecendo vê e resgata só o que for liberado",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "011b572b-f03f-4092-b7c5-0d8162c8c47f",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Benefícios de demonstração são exemplos com parceiros fictícios, marcados e só no modo local",
+      "why": "Não inventar parceria real",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "98481da0-68d1-427a-bdbe-1e174c4b5da0",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Deploy sem banco com diagnóstico e login em \"abre em breve\" e noindex até SITE_INDEXABLE=1",
+      "why": "CLI do Supabase na conta do SOMMA; nada de formulário que falha na mão do visitante",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "b54bb1d3-2323-449d-b40e-ac6a2f68fdb1",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Logo IRONMAN só na página da prova e no destaque, com aviso de marca e \"sem vínculo com a organização\"",
+      "why": "Pedido do Alex; o briefing proíbe sugerir parceria",
+      "who": "Alex / ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "35f66c4d-a9b2-481a-9625-3133c0176882",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Programação mostrada como \"D-3 a dia da prova\" da edição anterior, marcada como referência",
+      "why": "A publicada cita o Mundial 2026; o Regulamento já é 2027",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "a4607645-f3d4-4c73-be59-363f09225947",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Módulo Triathlon no BORA OS lê o schema tri (local via TRI_LOCAL_DIR); cadastro de benefícios fica no painel da página",
+      "why": "Mesmo padrão do módulo Loja; sem CRM paralelo",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "2c631bf8-9f6b-425d-94bd-3b0ccc0f127b",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Tabela de planos publicada como oficial do 70.3 (R$ 400/430/430/450, Pix e benefícios)",
+      "why": "Decisão do Alex na pergunta sobre os valores escondidos",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "9df56a49-a193-4b06-83b8-d970c37ca8ee",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Mobile como app iOS: sem zoom (maximum-scale=1, user-scalable=no), barra de abas, carrosséis, painel inferior",
+      "why": "Pedido do Alex; inputs com 16 px evitam zoom no foco",
+      "who": "Alex / ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "c9a6b6d3-f819-46e4-9938-ce1d2b664683",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T10:23:16.991Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Nenhuma registrada.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "adcf3d17-b4e4-448f-9c0f-d99c2757888d",
+      "projectId": "5bad9225-241e-4618-8455-281c0d7587bf",
+      "createdAt": "2026-11-20T10:23:16.992Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto cadastrado no Vault.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-11",
+      "done": true,
+      "id": "173f9b40-1f61-44dd-a682-0f6f7774f669",
+      "projectId": "5bad9225-241e-4618-8455-281c0d7587bf",
+      "createdAt": "2026-11-20T10:23:16.992Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Nenhuma registrada.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "edbaf82a-ca22-4aef-a244-db76ce94d252",
+      "projectId": "771bb271-e56f-4b30-aed9-052cc2899d67",
+      "createdAt": "2026-11-20T10:23:16.992Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto cadastrado no Vault.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-11",
+      "done": true,
+      "id": "c26c1467-262f-40dd-932d-fd9da40396a0",
+      "projectId": "771bb271-e56f-4b30-aed9-052cc2899d67",
+      "createdAt": "2026-11-20T10:23:16.992Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Existe a pasta ~/Projetos/Projeto RUN",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "c2bdc345-e604-46a8-9713-98c29c25d500",
+      "projectId": "f964d1c6-8aee-49c7-a81b-2e1f878e57ce",
+      "createdAt": "2026-11-20T10:23:16.995Z"
+    },
+    {
+      "kind": "marco",
+      "text": "Projeto cadastrado no Vault.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-11",
+      "done": true,
+      "id": "0518f359-6cfc-44cb-8c25-db56a10fcd11",
+      "projectId": "f964d1c6-8aee-49c7-a81b-2e1f878e57ce",
+      "createdAt": "2026-11-20T10:23:16.995Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Trocar a vitrine por demonstração com compra simulada no link de produção",
+      "why": "Pedido do Alex; serve para apresentar a jornada inteira; faixa avisa que nada é cobrado",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "2e245f01-6878-4e4c-8e64-49cf5f5df593",
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "createdAt": "2026-11-20T10:43:43.602Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Configuração gerida pelo BORA OS (módulo Projetos Bora): o site já lê comercial, links e treinador do OS (local testado); em produção precisa de SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY e TRI_REVALIDATE_SECRET no borade70ponto3 e da migration NNNN_projetos.sql aplicada.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "28408e16-a186-4f27-bd07-64a53c1cd575",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T11:00:39.508Z"
+    },
+    {
+      "kind": "marco",
+      "text": "site lê a configuração do BORA OS (Projetos Bora), com o código como reserva; não publicado",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": true,
+      "id": "d5604535-228b-4b19-a396-38c5a87949aa",
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "createdAt": "2026-11-20T11:00:39.508Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Exposed schemas: só pelo painel do Supabase (config push substitui a lista inteira e o modo automático bloqueia).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "19dc2cad-86cc-470e-825a-87549f76418f",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Publicar o bora-os leva junto o módulo Loja (sessão E-commerce) e as correções de segurança de 05/11, cuja migration não está no banco (faltam builder.delete_lead e os.admin_complete_password_reset).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "24d14571-635b-469a-a0de-4e1455f76fbc",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Site do Triathlon em produção: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY e TRI_REVALIDATE_SECRET; manter BORA_OS_ADAPTER=none até decidir captar leads (aviso de privacidade pendente).",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "e53160d7-ef21-446a-8238-9c1376d33668",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "pendencia",
+      "text": "Deploys ao vivo: token da Vercel só de leitura (VERCEL_TOKEN) criado pelo Alex no painel; sem ele, retrato da CLI.",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": false,
+      "id": "a7d2c64e-b4e8-47f7-8332-df418c846494",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "marco",
+      "text": "módulo local testado (telas desktop e celular, pendência, configuração, conflito de versão, validação, site lendo do OS)",
+      "why": null,
+      "who": null,
+      "date": "2026-11-20",
+      "done": true,
+      "id": "a4b8d37f-0b3d-4f97-b70c-9c0d828f5689",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Módulo dentro do BORA OS, não na loja (borausar)",
+      "why": "Login, permissões e auditoria já existem no OS; a loja é vitrine pública",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "5e5c5f82-5b49-48c7-b3c1-e94663a29042",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Escopo completo: pastas e fichas, editar configuração do site, números e deploys",
+      "why": "Pedido do Alex",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "c22b653e-7171-4b8a-b29b-619c47418693",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Fichas nascem do Vault e são atualizadas pela importação",
+      "why": "O Vault já é a fonte de onde parou e por quê",
+      "who": "Alex",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "c862884a-8a2e-4220-b9c7-7b3cc4cbef51",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Configuração do site com versão e histórico; o site cai no padrão do código se o OS falhar",
+      "why": "Ninguém sobrescreve a edição de outra pessoa e nada some do ar",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "2d0c0eed-ae80-4180-810c-41555e6fb11a",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Salvar preço/oferta em produção pede o código do autenticador",
+      "why": "Mexe em dinheiro e no que vai ao ar",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "737fc59c-d428-4083-8fc5-038b3320d123",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Variáveis da Vercel: só nomes, nunca valores",
+      "why": "Segredos não passam pelo OS",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "964cb3fd-9317-4173-b1cd-c28943a48979",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    },
+    {
+      "kind": "decisao",
+      "text": "Nada de supabase config push nem db push no zivjyyapvbbaxkegzqys",
+      "why": "O push tirou \"loja\" dos schemas expostos; histórico remoto só vai até 0014",
+      "who": "ARES",
+      "date": "2026-11-20",
+      "done": true,
+      "id": "ba161cee-a521-4a66-8a9f-0c986afeedce",
+      "projectId": "b5458fd5-5287-4c5e-8ff0-3eeec63f08ef",
+      "createdAt": "2026-11-20T11:00:39.510Z"
+    }
+  ],
+  "configs": [
+    {
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "key": "links",
+      "value": {
+        "teamWhatsapp": "https://wa.me/553184133066?text=Quero%20vim%20da%20p%C3%A1gina%20e%20quero%20saber%20mais%20sobre%20o%20Projeto%20Triathlon%2070.3",
+        "privacy": "",
+        "terms": "",
+        "boraIdLogin": "https://cpn.boraassessoria.com/entrar",
+        "groupUrl": "https://chat.whatsapp.com/DrxkNGgnOUaFQxlEgOLICs",
+        "groupMode": "popup"
+      },
+      "version": 3,
+      "updatedAt": "2026-11-27T18:55:49.631Z",
+      "updatedBy": "Teste Proprietário"
+    }
+  ],
+  "history": [
+    {
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "key": "links",
+      "version": 3,
+      "value": {
+        "teamWhatsapp": "https://wa.me/553184133066?text=Quero%20vim%20da%20p%C3%A1gina%20e%20quero%20saber%20mais%20sobre%20o%20Projeto%20Triathlon%2070.3",
+        "privacy": "",
+        "terms": "",
+        "boraIdLogin": "https://cpn.boraassessoria.com/entrar"
+      },
+      "at": "2026-11-27T18:55:49.631Z",
+      "by": "Teste Proprietário"
+    },
+    {
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "key": "links",
+      "version": 2,
+      "value": {
+        "teamWhatsapp": "https://wa.me/553184133066?text=Quero%20vim%20da%20p%C3%A1gina%20e%20quero%20saber%20mais%20sobre%20o%20Projeto%20Triathlon%2070.3",
+        "privacy": "",
+        "terms": "",
+        "boraIdLogin": "https://cpn.boraassessoria.com/entrar"
+      },
+      "at": "2026-11-27T18:55:08.581Z",
+      "by": "Teste Proprietário"
+    },
+    {
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "key": "links",
+      "version": 1,
+      "value": {
+        "teamWhatsapp": "https://wa.me/553184133066?text=Quero%20vim%20da%20p%C3%A1gina%20e%20quero%20saber%20mais%20sobre%20o%20Projeto%20Triathlon%2070.3",
+        "privacy": "",
+        "terms": "",
+        "boraIdLogin": "https://cpn.boraassessoria.com/entrar"
+      },
+      "at": "2026-11-27T18:55:01.119Z",
+      "by": "Teste Proprietário"
+    }
+  ],
+  "deploys": [
+    {
+      "projectId": "e05bff80-6f73-450a-8043-97b0b357c63a",
+      "at": "2026-11-20T18:20:38.059Z",
+      "source": "cli",
+      "deployments": [
+        {
+          "url": "https://campanha-netshoes-3zf82zgpb-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T10:08:21.155Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://campanha-netshoes-ll05o78cq-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T09:22:04.292Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://campanha-netshoes-j4hjf5vnt-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T09:21:06.888Z",
+          "actor": "growthboraassessoria"
+        }
+      ],
+      "env": []
+    },
+    {
+      "projectId": "53d81797-8b9e-4972-a226-507731eb2fee",
+      "at": "2026-11-20T18:20:40.269Z",
+      "source": "cli",
+      "deployments": [
+        {
+          "url": "https://borausar-kdxpv8kfn-bora-assessoria.vercel.app",
+          "state": "ERROR",
+          "target": "production",
+          "createdAt": "2026-11-20T10:39:30.219Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://borausar-jxaxw184r-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T10:18:09.743Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://borausar-99obpgxrl-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T10:11:08.498Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://borausar-2v16lk879-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T10:08:59.153Z",
+          "actor": "growthboraassessoria"
+        }
+      ],
+      "env": [
+        {
+          "key": "NEXT_PUBLIC_PAGARME_PUBLIC_KEY",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        },
+        {
+          "key": "PAGARME_WEBHOOK_PASSWORD",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "PAGARME_WEBHOOK_USER",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "SUPABASE_SERVICE_ROLE_KEY",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "SUPABASE_URL",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "ORDER_LINK_SECRET",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "NEXT_PUBLIC_SALES_DEMO",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        },
+        {
+          "key": "NEXT_PUBLIC_SALES_OPEN",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        },
+        {
+          "key": "NEXT_PUBLIC_SITE_URL",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        }
+      ]
+    },
+    {
+      "projectId": "c2984f3e-859b-478e-aa38-a1a19b2cb215",
+      "at": "2026-11-20T18:20:42.537Z",
+      "source": "cli",
+      "deployments": [
+        {
+          "url": "https://lp-bora-campanha-nacional-31czx57u6-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-08T15:26:23.527Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://lp-bora-campanha-nacional-bbooi8pbe-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-04T01:20:34.540Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://lp-bora-campanha-nacional-d47nrk1n3-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-02T15:11:52.141Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://lp-bora-campanha-nacional-5ms5grrzv-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-02T14:47:36.891Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://lp-bora-campanha-nacional-rit3vjd12-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-10-30T18:52:09.001Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://lp-bora-campanha-nacional-5kfzox3iu-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-10-30T13:31:32.439Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://lp-bora-campanha-nacional-qxx54byxs-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-10-27T13:30:29.379Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://lp-bora-campanha-nacional-c13656i7l-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-10-27T13:29:44.385Z",
+          "actor": "growthboraassessoria"
+        }
+      ],
+      "env": [
+        {
+          "key": "NEXT_PUBLIC_SHORT_DOMAIN",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        },
+        {
+          "key": "SUPABASE_SERVICE_ROLE_KEY",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "LEAD_COOKIE_SECRET",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "NEXT_PUBLIC_SITE_URL",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        },
+        {
+          "key": "SUPABASE_URL",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        }
+      ]
+    },
+    {
+      "projectId": "d96deae4-d8a6-41e4-95cc-73ce21b2408e",
+      "at": "2026-11-20T18:20:44.809Z",
+      "source": "cli",
+      "deployments": [
+        {
+          "url": "https://borade70ponto3-iezsrpmbe-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T10:58:51.123Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://borade70ponto3-s5fvgmcpx-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T10:08:06.079Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://borade70ponto3-iilxy28fz-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T09:54:35.448Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://borade70ponto3-nr7gsatba-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T09:50:01.042Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://borade70ponto3-7flers392-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T09:34:02.630Z",
+          "actor": "growthboraassessoria"
+        },
+        {
+          "url": "https://borade70ponto3-6mqo6uplz-bora-assessoria.vercel.app",
+          "state": "READY",
+          "target": "production",
+          "createdAt": "2026-11-20T09:32:26.298Z",
+          "actor": "growthboraassessoria"
+        }
+      ],
+      "env": [
+        {
+          "key": "BORA_OS_ADAPTER",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        },
+        {
+          "key": "TRI_REVALIDATE_SECRET",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "SUPABASE_SERVICE_ROLE_KEY",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "SUPABASE_URL",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        },
+        {
+          "key": "TRI_SESSION_SECRET",
+          "target": [
+            "production"
+          ],
+          "type": "sensitive"
+        },
+        {
+          "key": "NEXT_PUBLIC_SITE_URL",
+          "target": [
+            "production"
+          ],
+          "type": "encrypted"
+        }
+      ]
+    }
+  ]
+}
